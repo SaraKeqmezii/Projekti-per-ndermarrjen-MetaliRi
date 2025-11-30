@@ -11,6 +11,11 @@
         unset($_SESSION['email']);
         header('Location: index.php');
     }
+    if(isset($_SESSION['is_loggedin']) && isset($_SESSION['id'])) {
+    $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
+    $stmt->execute([$_SESSION['id']]);
+    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,16 +37,16 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto me-4 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php">Home</a>
+                        <a class="nav-link" href="index.php">Ballina</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="posts.php">Posts</a>
+                        <a class="nav-link" href="posts.php">Produktet</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="about.php">About</a>
+                        <a class="nav-link" href="about.php">Rreth Nesh</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="contact.php">Contact</a>
+                        <a class="nav-link" href="contact.php">Kontakti</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -49,19 +54,18 @@
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
-                                <li><a class="dropdown-item" href="dashboard.php">Dashboard</a></li>
-                                <li><a class="dropdown-item" href="profile.php">Update Profile</a></li>
+                                <li><a class="dropdown-item" href="dashboard.php">Paneli</a></li>
+                                <li><a class="dropdown-item" href="profile.php">Perditeso profilin</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" href="?action=logout">Logout</a></li>
+                                <li><a class="dropdown-item" href="?action=logout">C'Kycuni</a></li>
                             <?php else: ?>
-                                <li><a class="dropdown-item" href="login.php">Login</a></li>
-                                <li><a class="dropdown-item" href="register.php">Register</a></li>
+                                <li><a class="dropdown-item" href="login.php">Kycu</a></li>
+                                <li><a class="dropdown-item" href="register.php">Regjistrohu</a></li>
                             <?php endif; ?>
                         </ul>
                     </li>
                 </ul>
-                <input class="form-control w-25" name="search" type="search" placeholder="Search" aria-label="Search"/>
-                    
+                <input class="form-control w-25" name="search" type="search" placeholder="Kerkoni.." aria-label="Search"/>    
                 </form>
             </div>
         </div>

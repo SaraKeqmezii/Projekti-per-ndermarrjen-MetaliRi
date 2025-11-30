@@ -1,7 +1,7 @@
 <?php
 
 $settings = [
-    'title' => "John Smith's Blog",
+    'title' => "Metali-Ri",
     'owner_id' => 1
     
 ];

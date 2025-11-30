@@ -1,8 +1,12 @@
-    <footer class="mt-4 py-3">
+   
+   <head>
+    <link href="assets/css/style.css" type="text/css" rel="stylesheet"/> 
+   </head>
+   <footer class="mt-4 py-3">
         <div class="container">
             <div class="d-flex justify-content-between">
                 <p>Copyrights &copy; <?= $settings['title'] ?>, <?= date('Y') ?></p>
-                <p> Developed by <a href="#" class="text-decoration-none"> PHP Team </a></p>
+                <p> E krijuar nga: <a href="#" class="text-decoration-none"> S.K </a></p>
             </div>
        </div>
         

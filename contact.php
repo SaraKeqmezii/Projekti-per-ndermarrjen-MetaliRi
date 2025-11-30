@@ -32,7 +32,7 @@
     <div class="container">
         <div class="row">
            <div class="col-8 mx-auto">
-            <h2>Contact me:</h2>
+            <h2>Na kontaktoni:</h2>
             
              <?php if(count($contact_form_errors) > 0 ): ?>
                 <ul>
@@ -43,28 +43,28 @@
             <?php endif; ?>
                 <?php if(isset($_GET['status']) && ($_GET['status'] == 1)): ?> 
                     <div class="alert alert-info alert-dismissible fade show" role="alert">
-                        Thank you. Email was sent successfully.
+                        Faleminderit. Emaili u dergua me sukses!
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>
             <form action="<?= $_SERVER['PHP_SELF'] ?>" method="POST">
                 <div class="form-group mb-3">
-                    <label for="fullname"> Fullname </label>
+                    <label for="fullname"> Emri dhe mbiemri </label>
                     <input type="text" name="fullname" id="fullname" class="form-control" />
                 </div>
                 <div class="form-group mb-3">
-                    <label for="email"> Email </label>
+                    <label for="email"> Emaili </label>
                     <input type="email" name="email" id="email" class="form-control" />
                 </div>
                 <div class="form-group mb-3">
-                    <label for="subject"> Subject </label>
+                    <label for="subject"> Kerkesa </label>
                     <input type="text" name="subject" id="subject" class="form-control" />
                 </div>
                 <div class="form-group mb-3">
-                    <label for="message"> Message </label>
+                    <label for="message"> Mesazhi </label>
                     <textarea name="message" id="message" class="form-control"></textarea>
                 </div>
-                <button name="send_btn" type="submit" class="btn btn-sm btn-outline-primary"> Send </button>
+                <button name="send_btn" type="submit" class="btn btn-sm btn-outline-primary"> Dergo </button>
             </form>
            </div> 
         </div>

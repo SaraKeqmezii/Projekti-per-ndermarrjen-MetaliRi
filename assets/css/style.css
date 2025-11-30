@@ -11,6 +11,25 @@
     padding: 80px 0;
 }
 
+.index,
+.post,
+.posts,
+.about,
+.contact,
+.login,
+.register,
+.profile,
+.dashboard{
+    background-color: rgb(231, 210, 180);
+}
+
+.header,
+.footer {
+    background-color: rgb(226, 185, 127);
+}
+
+
 #editor {
     height: 300px;
 }
+
