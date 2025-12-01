@@ -125,10 +125,10 @@
 <section class="dashboard">
     <div class="container">
         <div class="d-flex justify-content-between align-items-center">
-            <h3>Postimet</h3>
+            <h3 style="color: brown;">Postimet</h3>
             <?php if($user['role'] == 'admin'): ?>
-            <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#newPostModal">
-                <i class="bi bi-plus-circle"></i> Postim i ri
+            <button type="button"  style="color: brown;" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#newPostModal">
+                <i class="bi bi-plus-circle" style="color: brown"></i> Postim i ri
             </button>
             <?php endif; ?>
         </div>
@@ -136,7 +136,7 @@
             <?php if(count($posts) > 0): ?>
             <table class="table table-bordered">
                 <thead>
-                    <tr>
+                    <tr style="color: brown;">
                         <th>Numri</th>
                         <th>Titulli</th>
                         <th>Shikueshmeria</th>
@@ -170,9 +170,9 @@
                                             <input type="text" name="title" id="title" value="<?= $post['title'] ?>" class="form-control" />
                                         </div>
                                         <div class="form-group mb-3">
-                                            <label for="category">Category</label>
+                                            <label for="category" style="color: brown;">Category</label>
                                             <select name="category[]" multiple id="category" class="form-control">
-                                              <option value="">Selekto kategorine</option>
+                                              <option value="" style="color: brown;">Selekto kategorine</option>
                                               <?php if(count($categories) > 0): ?>
                                                 <?php foreach($categories as $cat): ?>
                                                   <option value="<?= $cat['id'] ?>"><?= $cat['name'] ?></option>
@@ -182,7 +182,7 @@
                                         </div>
                                         <textarea name="content" class="editor"><?= $post['content'] ?></textarea>
                                         <div class="form-group my-3">
-                                            <label for="media">Burimi</label>
+                                            <label for="media" style="color: brown;">Burimi</label>
                                             <input type="file" multiple name="media[]" id="media" class="form-control" />
                                         </div>
                                       </div>
@@ -235,13 +235,13 @@
       <form action="<?= $_SERVER['PHP_SELF'] ?>" method="post" enctype="multipart/form-data">
       <div class="modal-body">
         <div class="form-group mb-3">
-            <label for="title">Titulli</label>
+            <label for="title" style="color: brown;">Titulli</label>
             <input type="text" name="title" id="title" class="form-control" />
         </div>
         <div class="form-group mb-3">
-            <label for="category">Kategoria</label>
+            <label for="category" style="color: brown;">Kategoria</label>
             <select name="category[]" multiple id="category" class="form-control">
-                <option value="">Selekto kategorine:</option>
+                <option value="" style="color: brown;">Selekto kategorine:</option>
                 <?php if(count($categories) > 0): ?>
                   <?php foreach($categories as $cat): ?>
                     <option value="<?= $cat['id'] ?>"><?= $cat['name'] ?></option>
@@ -251,12 +251,12 @@
         </div>
         <textarea name="content" class="editor"></textarea>
         <div class="form-group my-3">
-            <label for="media">Burimi</label>
+            <label for="media" style="color: brown;">Burimi</label>
             <input type="file" multiple name="media[]" id="media" class="form-control" />
         </div>
       </div>
       <div class="modal-footer">
-        <button name="newpost_btn" type="submit" class="btn btn-sm btn-outline-primary">Perfundo</button>
+        <button name="newpost_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;">Perfundo</button>
       </div>
       </form>
     </div>

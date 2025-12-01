@@ -44,7 +44,7 @@
     <div class="container">
         <div class="row">
             <div class="col-6 mx-auto">
-                <h2 class="mb-4">Profile</h2>
+                <h2 class="mb-4" style="color: brown;">Profile</h2>
                 <?php if(count($profile_form_errors) > 0): ?>
                     <ul>
                     <?php foreach($profile_form_errors as $error): ?>
@@ -53,21 +53,21 @@
                     </ul>
                 <?php endif; ?>
                 <?php if(isset($_GET['status']) && ($_GET['status'] == 1)): ?>
-                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <div class="alert alert-info alert-dismissible fade show" role="alert" style="color: brown;">
                         User profile was updated successfully.
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>
                 <form action="<?= $_SERVER['PHP_SELF'] ?>" method="POST" enctype="multipart/form-data">
                     <div class="form-group mb-3">
-                        <label for="bio">Bio</label>
+                        <label for="bio" style="color: brown;">Bio</label>
                         <textarea name="bio" id="bio" class="form-control"></textarea>
                     </div>
                     <div class="form-group mb-3">
-                        <label for="photo">Photo</label>
+                        <label for="photo" style="color: brown;">Photo</label>
                         <input type="file" name="photo" id="photo" class="form-control" />
                     </div>
-                    <button name="update_btn" type="submit" class="btn btn-sm btn-outline-primary">Update</button>
+                    <button name="update_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;">Update</button>
                 </form>
             </div>
         </div>

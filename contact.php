@@ -42,29 +42,29 @@
                 </ul>
             <?php endif; ?>
                 <?php if(isset($_GET['status']) && ($_GET['status'] == 1)): ?> 
-                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <div class="alert alert-info alert-dismissible fade show" role="alert" style="color: brown;">
                         Faleminderit. Emaili u dergua me sukses!
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 <?php endif; ?>
             <form action="<?= $_SERVER['PHP_SELF'] ?>" method="POST">
                 <div class="form-group mb-3">
-                    <label for="fullname"> Emri dhe mbiemri </label>
+                    <label for="fullname" style="color: brown;"> Emri dhe mbiemri </label>
                     <input type="text" name="fullname" id="fullname" class="form-control" />
                 </div>
                 <div class="form-group mb-3">
-                    <label for="email"> Emaili </label>
+                    <label for="email" style="color: brown;"> Emaili </label>
                     <input type="email" name="email" id="email" class="form-control" />
                 </div>
                 <div class="form-group mb-3">
-                    <label for="subject"> Kerkesa </label>
+                    <label for="subject" style="color: brown;"> Kerkesa </label>
                     <input type="text" name="subject" id="subject" class="form-control" />
                 </div>
                 <div class="form-group mb-3">
-                    <label for="message"> Mesazhi </label>
+                    <label for="message" style="color: brown;"> Mesazhi </label>
                     <textarea name="message" id="message" class="form-control"></textarea>
                 </div>
-                <button name="send_btn" type="submit" class="btn btn-sm btn-outline-primary"> Dergo </button>
+                <button name="send_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;"> Dergo </button>
             </form>
            </div> 
         </div>

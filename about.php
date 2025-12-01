@@ -29,8 +29,8 @@
                     duke siguruar mobilje funksionale dhe të bukura për çdo klient.
                 </p>
                 <div class="d-flex justify-content-center gap-3 mt-3">
-                    <a href="posts.php" class="btn btn-primary btn-lg">Shiko Produktet</a>
-                    <a href="contact.php" class="btn btn-outline-primary btn-lg">Na Kontaktoni</a>
+                    <a href="posts.php" class="btn btn-outline-primary" style="color: brown;">Shiko Produktet</a>
+                    <a href="contact.php" class="btn btn-outline-primary" style="color: brown;">Na Kontaktoni</a>
                 </div>
             </div>
         </div>

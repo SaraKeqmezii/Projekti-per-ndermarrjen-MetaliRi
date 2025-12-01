@@ -23,9 +23,12 @@
     background-color: rgb(231, 210, 180);
 }
 
-.header,
-.footer {
-    background-color: rgb(226, 185, 127);
+.header {
+    background-color: rgb(140, 101, 47);
+}
+
+nav {
+    color: rgb(140, 101, 47);
 }
 
 

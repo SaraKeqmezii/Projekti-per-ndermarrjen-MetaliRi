@@ -54,7 +54,7 @@
                             ?>
                             <img src="post_images/<?= $image_name ?>" alt="<?= $post['title'] ?>" class="img-fluid mb-4">
                             <h3><?= $post['title'] ?></h3>
-                            <a href="post.php?id=<?= $post['id'] ?>">Lexo me shume</a>
+                            <a href="post.php?id=<?= $post['id'] ?>" style="color: brown;">Lexo me shume</a>
                         </div>
                     </div>
                 </div> <!-- ./row -->

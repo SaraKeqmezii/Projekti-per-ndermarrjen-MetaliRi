@@ -38,7 +38,7 @@
     <div class="container">
         <div class="row">
             <div class="col-6 mx-auto">
-                <h2 class="mb-4">Login</h2>
+                <h2 class="mb-4" style="color: brown;">Login</h2>
                 <?php if(count($login_form_errors) > 0): ?>
                     <ul>
                     <?php foreach($login_form_errors as $error): ?>
@@ -48,7 +48,7 @@
                 <?php endif; ?>
                 <?php if(isset($_GET['action']) && ($_GET['action'] === 'register')): ?>
                     <?php if(isset($_GET['status']) && ($_GET['status'] == 1)): ?>
-                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                        <div class="alert alert-info alert-dismissible fade show" role="alert" style="color: brown;">
                             User was registered successfully.
                             <br />
                             Please login.
@@ -58,15 +58,15 @@
                 <?php endif; ?>
                 <form action="<?= $_SERVER['PHP_SELF'] ?>" method="POST">
                     <div class="form-group mb-3">
-                        <label for="email">Email</label>
+                        <label for="email" style="color: brown;">Email</label>
                         <input type="email" name="email" id="email" class="form-control" />
                     </div>
                     <div class="form-group mb-3">
-                        <label for="password">Password</label>
+                        <label for="password" style="color: brown;">Password</label>
                         <input type="password" name="password" id="password" class="form-control" />
                     </div>
-                    <button name="login_btn" type="submit" class="btn btn-sm btn-outline-primary">Login</button>
-                    <a href="register.php" class="btn btn-sm btn-outline-link ms-2">Register</a>
+                    <button name="login_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;">Login</button>
+                    <a href="register.php" class="btn btn-sm btn-outline-link ms-2" style="color: brown;">Register</a>
                 </form>
             </div>
         </div>

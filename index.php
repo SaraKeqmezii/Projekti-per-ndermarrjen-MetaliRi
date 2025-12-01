@@ -67,14 +67,14 @@
                     <div class="card-body">
                         <img src="post_images/<?= $post['name'] ?>" alt="<?= $post['title'] ?>" class="img-fluid mb-4">
                         <h3><?= $post['title'] ?></h3>
-                        <a href="post.php?id=<?= $post['id'] ?>">Lexo me shume</a>
+                        <a href="post.php?id=<?= $post['id'] ?>" style="color: brown;">Lexo me shume</a>
                     </div>
                 </div>
             </div> <!-- ./row -->
             <?php endforeach; ?>
         </div>
         <div class="mt-5 d-flex justify-content-center">
-            <a href="posts.php" class="btn btn-sm btn-outline-primary">Shiko me shume</a>
+            <a href="posts.php" class="btn btn-sm btn-outline-primary" style="color: brown;">Shiko me shume</a>
         </div>
     </div>
 </section>
