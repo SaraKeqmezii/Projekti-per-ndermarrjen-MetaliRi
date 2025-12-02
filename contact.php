@@ -64,7 +64,7 @@
                     <label for="message" style="color: brown;"> Mesazhi </label>
                     <textarea name="message" id="message" class="form-control"></textarea>
                 </div>
-                <button name="send_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;"> Dergo </button>
+                <button name="send_btn" type="submit" class="btn btn-custom btn-custom-lg" style="color: brown;"> Dergo </button>
             </form>
            </div> 
         </div>

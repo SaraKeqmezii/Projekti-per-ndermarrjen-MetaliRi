@@ -23,16 +23,199 @@
     background-color: rgb(231, 210, 180);
 }
 
-.header {
-    background-color: rgb(140, 101, 47);
-}
-
 nav {
     color: rgb(140, 101, 47);
 }
 
-
 #editor {
     height: 300px;
+}
+
+/* HEADER / Navbar */
+.navbar {
+    background-color: #8B4513 !important; /* ngjyrë kafe */
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand {
+    color: white !important; /* Tekst i bardhë mbi kafe */
+}
+
+/* Footer */
+footer {
+    background-color: #8B4513 !important; /* ngjyrë kafe */
+    color: white; 
+}
+
+footer a {
+    color: white !important;
+    text-decoration: none;
+}
+footer a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+/* Të gjithë katrorët në posts dhe popular-posts */
+.posts .card,
+.popular-posts .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 350px; /* mund ta ndryshosh sipas dëshirës */
+}
+
+/* Card body të mbushë gjithë hapësirën */
+.posts .card-body,
+.popular-posts .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+/* Imazhet të kenë të njëjtën lartësi */
+.posts .card img,
+.popular-posts .card img {
+    height: 150px; /* vendos sipas dëshirës */
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Titujt të mos shkaktojnë rritje të paparashikuar */
+.posts .card h3,
+.popular-posts .card h3 {
+    min-height: 50px; /* vendos sipas nevojës */
+}
+
+/* Link Lexo me shume gjithmonë poshtë */
+.posts .card a,
+.popular-posts .card a {
+    margin-top: auto;
+    color: brown;
+    text-decoration: none;
+}
+
+.posts .card a:hover,
+.popular-posts .card a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+/* Carousel slider uniform */
+#latestPostsSlider .carousel-item {
+    height: 400px; /* vendos lartësi fikse sipas dëshirës */
+    overflow: hidden; /* fsheh pjesët e tepërta të imazhit */
+}
+
+#latestPostsSlider .carousel-item img {
+    width: 100%;       /* gjithmonë full width */
+    height: 100%;      /* mbush gjithë lartësinë e carousel-item */
+    object-fit: cover; /* mbulon hapësirën pa deformuar imazhin */
+}
+
+
+
+
+
+
+
+/* kodin per about
+
+/* About Section */
+.about {
+    background-color: #f5f0e1; /* sfondo krem */
+    padding: 60px 0;
+}
+
+.about-logo {
+    height: 100px;
+    display: inline-block;
+}
+
+.profile-img {
+    height: 180px;
+    width: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.bio, .company-info {
+    font-size: 1.05rem;
+    color: #4d3b2b; /* ngjyrë kafe e butë për tekst */
+}
+
+.value-icon {
+    font-size: 2.5rem;
+    color: brown;
+}
+
+/* Buttons */
+.cta-btn {
+    color: brown;
+    border-color: brown;
+}
+
+.cta-btn:hover {
+    background-color: brown;
+    color: #fff;
+    border-color: brown;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .profile-img {
+        height: 140px;
+        width: 140px;
+    }
+    .value-icon {
+        font-size: 2rem;
+    }
+}
+
+h2 {
+    color: brown;
+}
+
+
+
+/* Butonat standardë */
+.btn-custom {
+    color: brown; /* shkronjat kafe */
+    border: 2px solid brown; /* kufiri kafe */
+    background-color: transparent; /* sfondi fillestar transparent */
+    transition: all 0.3s ease; /* animim kur hover */
+}
+
+/* Kur afrojmë maus-in */
+.btn-custom:hover {
+    background-color: brown; /* sfondi i kafte */
+    color: #fff !important; /* shkronjat e bardha */
+    border-color: brown; /* kufiri mbetet i kafte */
+}
+
+/* Opsionale: butona më të mëdhenj ose padding të standardizuar */
+.btn-custom-lg {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+
+
+
+/*. me bo footn rrethore dhe me te madhe */
+.profile-img {
+    width: 220px;       /* vendos madhësinë e dëshiruar */
+    height: 220px;      /* e njëjtë për të ruajtur formën e rrethit */
+    object-fit: cover;  /* siguron që foto të mos deformohet */
+    border-radius: 50%; /* e bën rrethore */
+    display: block;     /* qendër e saktë */
+    margin: 0 auto;     /* qendër horizontale */
+    border: 3px solid brown; /* kufiri opsional i kafte për efekt */
 }
 

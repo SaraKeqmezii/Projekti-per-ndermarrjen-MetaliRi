@@ -61,7 +61,7 @@ if(isset($_POST['register_btn'])){
                     <label for="repeat_password" style="color: brown;"> Repeat Password </label>
                     <input type="password" name="repeat_password" id="repeat_password" class="form-control" />
                 </div>
-                <button name="register_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;"> Register </button>
+                <button name="register_btn" type="submit" class="btn btn-sm btn-outline-link ms-2" style="color: brown;"> Register </button>
                 <a href="login.php" class="btn btn-sm btn-outline-link ms-2" style="color: brown;"> Login </a>
             </form>
            </div> 

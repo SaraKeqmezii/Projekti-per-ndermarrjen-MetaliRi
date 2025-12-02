@@ -59,8 +59,8 @@
 
 <section class="popular-posts">
     <div class="container">
-        <h2 class="text-center">Postimet me te kerkuara</h2>
-        <div class="row mt-5">
+        <h2 class="text-center" >Postimet me te kerkuara</h2>
+        <div class="row mt-3">
             <?php foreach($popular_posts as $post): ?>
             <div class="col-4">
                 <div class="card">
@@ -74,7 +74,7 @@
             <?php endforeach; ?>
         </div>
         <div class="mt-5 d-flex justify-content-center">
-            <a href="posts.php" class="btn btn-sm btn-outline-primary" style="color: brown;">Shiko me shume</a>
+            <a href="posts.php"  class="btn btn-custom btn-custom-lg" style="color: brown;">Shiko me shume</a>
         </div>
     </div>
 </section>

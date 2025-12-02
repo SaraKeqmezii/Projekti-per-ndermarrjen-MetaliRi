@@ -156,8 +156,11 @@
                         <p>Please <a href="login.php">login</a> first!</p>
                     <?php endif; ?>
                 </div>
-
+                <div class="mt-4">
+                    <a href="posts.php" class="btn btn-custom btn-sm mb-4"> Ktheu tek Postimet</a>
+                </div>
             </div>
+            
             <div class="col-lg-3 offset-lg-1 offset-sm-0 col-sm-12">
                 <h4>Related posts</h4>
                 <?php if(count($related_posts) > 0): ?>

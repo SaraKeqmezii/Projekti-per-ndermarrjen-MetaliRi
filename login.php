@@ -65,7 +65,7 @@
                         <label for="password" style="color: brown;">Password</label>
                         <input type="password" name="password" id="password" class="form-control" />
                     </div>
-                    <button name="login_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;">Login</button>
+                    <button name="login_btn" type="submit" class="btn btn-sm btn-outline-link ms-2" style="color: brown;">Login</button>
                     <a href="register.php" class="btn btn-sm btn-outline-link ms-2" style="color: brown;">Register</a>
                 </form>
             </div>
