@@ -70,7 +70,7 @@
                         <a href="post.php?id=<?= $post['id'] ?>" style="color: brown;">Lexo me shume</a>
                     </div>
                 </div>
-            </div> <!-- ./row -->
+            </div> 
             <?php endforeach; ?>
         </div>
         <div class="mt-5 d-flex justify-content-center">

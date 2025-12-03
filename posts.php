@@ -33,7 +33,7 @@ if(isset($_GET['q'])) {
 }
 ?>
 
-<section class="posts py-5 bg-light">
+<section class="posts py-5">
     <div class="container">
         <h2 class="text-center mb-4">Postimet</h2>
         <div class="row">
