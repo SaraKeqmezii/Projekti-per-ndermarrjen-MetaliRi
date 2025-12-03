@@ -1,73 +1,81 @@
-.popular-posts {
-    padding: 100px 0px;
+/* Body & General */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #fbfcfc;  /* sfond i hapur */
+    color: #242829;              /* ngjyra e përgjithshme e tekstit */
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
-.post,
-.about,
-.contact,
-.login,
-.register,
-.dashboard {
+section {
     padding: 80px 0;
 }
 
-.index,
-.post,
-.posts,
-.about,
-.contact,
-.login,
-.register,
-.profile,
-.dashboard{
-    background-color: rgb(36, 40, 41);
-}
-
-nav {
-    color: rgb(140, 101, 47);
-}
-
-#editor {
-    height: 300px;
-}
-
-/* HEADER / Navbar */
-.navbar {
-    background-color: #8B4513 !important; /* ngjyrë kafe */
+/* Header / Navbar */
+nav.navbar {
+    background-color: #595857 !important;
 }
 
 .navbar .nav-link,
 .navbar .navbar-brand {
-    color: white !important; /* Tekst i bardhë mbi kafe */
+    color: #f7f7f7 !important;
 }
 
 /* Footer */
 footer {
-    background-color: #8B4513 !important; /* ngjyrë kafe */
-    color: white; 
+    background-color: #595857 !important;
+    color: #fff;
+    margin-top: auto;
 }
 
 footer a {
-    color: white !important;
+    color: #fff !important;
     text-decoration: none;
 }
+
 footer a:hover {
     text-decoration: underline;
 }
 
+/* H2 tituj */
+h2 {
+    color: rgb(3, 0, 0);  /* uniformizuar me ngjyrën e butonave */
+    text-align: center;
+}
 
+/* About & Profile */
+.about {
+    background-color: #fff;
+    color: rgb(36, 40, 41);
+    text-align: center;
+    padding: 60px 0;
+}
 
+.profile-img {
+    width: 220px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+    border: 3px solid rgb(234, 10, 10);
+}
 
-/* Të gjithë katrorët në posts dhe popular-posts */
+.bio, .company-info {
+    font-size: 1.05rem;
+}
+
+/* Cards (Posts & Popular Posts) */
 .posts .card,
 .popular-posts .card {
     display: flex;
     flex-direction: column;
     height: 100%;
-    min-height: 350px; /* mund ta ndryshosh sipas dëshirës */
+    min-height: 350px;
 }
 
-/* Card body të mbushë gjithë hapësirën */
 .posts .card-body,
 .popular-posts .card-body {
     display: flex;
@@ -76,25 +84,22 @@ footer a:hover {
     flex-grow: 1;
 }
 
-/* Imazhet të kenë të njëjtën lartësi */
 .posts .card img,
 .popular-posts .card img {
-    height: 150px; /* vendos sipas dëshirës */
-    object-fit: cover;
+    height: 150px;
     width: 100%;
+    object-fit: cover;
 }
 
-/* Titujt të mos shkaktojnë rritje të paparashikuar */
 .posts .card h3,
 .popular-posts .card h3 {
-    min-height: 50px; /* vendos sipas nevojës */
+    min-height: 50px;
 }
 
-/* Link Lexo me shume gjithmonë poshtë */
 .posts .card a,
 .popular-posts .card a {
     margin-top: auto;
-    color: brown;
+    color: rgb(234, 10, 10);
     text-decoration: none;
 }
 
@@ -103,119 +108,88 @@ footer a:hover {
     text-decoration: underline;
 }
 
-
-
-
-/* Carousel slider uniform */
-#latestPostsSlider .carousel-item {
-    height: 400px; /* vendos lartësi fikse sipas dëshirës */
-    overflow: hidden; /* fsheh pjesët e tepërta të imazhit */
-}
-
-#latestPostsSlider .carousel-item img {
-    width: 100%;       /* gjithmonë full width */
-    height: 100%;      /* mbush gjithë lartësinë e carousel-item */
-    object-fit: cover; /* mbulon hapësirën pa deformuar imazhin */
-}
-
-
-
-
-
-
-
-/* kodin per about
-
-/* About Section */
-.about {
-    background-color: #f5f0e1; /* sfondo krem */
-    padding: 60px 0;
-}
-
-.about-logo {
-    height: 100px;
-    display: inline-block;
-}
-
-.profile-img {
-    height: 180px;
-    width: 180px;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-.bio, .company-info {
-    font-size: 1.05rem;
-    color: #4d3b2b; /* ngjyrë kafe e butë për tekst */
-}
-
-.value-icon {
-    font-size: 2.5rem;
-    color: brown;
-}
-
 /* Buttons */
-.cta-btn {
-    color: brown;
-    border-color: brown;
-}
-
-.cta-btn:hover {
-    background-color: brown;
-    color: #fff;
-    border-color: brown;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .profile-img {
-        height: 140px;
-        width: 140px;
-    }
-    .value-icon {
-        font-size: 2rem;
-    }
-}
-
-h2 {
-    color: brown;
-}
-
-
-
-/* Butonat standardë */
 .btn-custom {
-    color: brown; /* shkronjat kafe */
-    border: 2px solid brown; /* kufiri kafe */
-    background-color: transparent; /* sfondi fillestar transparent */
-    transition: all 0.3s ease; /* animim kur hover */
+    color: rgb(234, 10, 10);
+    border: 2px solid rgb(234, 10, 10);
+    background-color: transparent;
+    transition: all 0.3s ease;
 }
 
-/* Kur afrojmë maus-in */
 .btn-custom:hover {
-    background-color: brown; /* sfondi i kafte */
-    color: #fff !important; /* shkronjat e bardha */
-    border-color: brown; /* kufiri mbetet i kafte */
+    background-color: rgb(234, 10, 10);
+    color: #fff !important;
 }
 
-/* Opsionale: butona më të mëdhenj ose padding të standardizuar */
 .btn-custom-lg {
     padding: 10px 20px;
     font-size: 1rem;
     border-radius: 5px;
 }
 
+/* Carousel */
+#latestPostsSlider .carousel-item {
+    height: 400px;
+    overflow: hidden;
+}
 
+#latestPostsSlider .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
+/* Login & Section Flex */
+section.login {
+    flex: 1;
+    padding: 60px 0;
+}
 
-/*. me bo footn rrethore dhe me te madhe */
-.profile-img {
-    width: 220px;       /* vendos madhësinë e dëshiruar */
-    height: 220px;      /* e njëjtë për të ruajtur formën e rrethit */
-    object-fit: cover;  /* siguron që foto të mos deformohet */
-    border-radius: 50%; /* e bën rrethore */
-    display: block;     /* qendër e saktë */
-    margin: 0 auto;     /* qendër horizontale */
-    border: 3px solid brown; /* kufiri opsional i kafte për efekt */
+/* Editor */
+#editor {
+    height: 300px;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: red;
+    border-color: red;
+}
+
+.pagination .page-item.active .page-link,
+.pagination .page-link:hover {
+    background-color: red;
+    color: white;
+    border-color: red;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .profile-img {
+        width: 140px;
+        height: 140px;
+    }
+    .value-icon {
+        font-size: 2rem;
+    }
+}
+.brand-red {
+    color: red !important;
+}
+
+/* Për butonat në About */
+.cta-btn {
+    border: 2px solid red;   /* kornizë e kuqe */
+    color: red;               /* shkronja të kuqe */
+    background-color: transparent; /* sfondi transparent */
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.cta-btn:hover {
+    background-color: red;    /* sfondi bëhet i kuq */
+    color: white;             /* shkronjat bëhen të bardha */
 }
 

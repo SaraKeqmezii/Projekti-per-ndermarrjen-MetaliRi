@@ -30,42 +30,44 @@
 <body>
     <nav class="navbar navbar-expand-lg">
         <div class="container">
-            <a class="navbar-brand" href="index.php"><?= $settings['title'] ?></a>
+            <a class="navbar-brand" href="index.php">
+                <span class="brand-red"><?= $settings['title'] ?></span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto me-4 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" style="color:brown;" href="index.php">Ballina</a>
+                        <a class="nav-link" style="color:red;" href="index.php">Ballina</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" style="color:brown;" href="posts.php">Produktet</a>
+                        <a class="nav-link" style="color:red;" href="posts.php">Produktet</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" style="color:brown;" href="about.php">Rreth Nesh</a>
+                        <a class="nav-link" style="color:red;" href="about.php">Rreth Nesh</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" style="color:brown;" href="contact.php">Kontakti</a>
+                        <a class="nav-link" style="color:red;" href="contact.php">Kontakti</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:brown;">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:red;">
                             <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Guest' ?>
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
-                                <li><a class="dropdown-item"  style="color:brown;" href="dashboard.php">Paneli</a></li>
-                                <li><a class="dropdown-item" style="color:brown;" href="profile.php">Perditeso profilin</a></li>
+                                <li><a class="dropdown-item"  style="color:red;" href="dashboard.php">Paneli</a></li>
+                                <li><a class="dropdown-item" style="color:red;" href="profile.php">Perditeso profilin</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" style="color:brown;" href="?action=logout">C'Kycuni</a></li>
+                                <li><a class="dropdown-item" style="color:red;" href="?action=logout">C'Kycuni</a></li>
                             <?php else: ?>
-                                <li><a class="dropdown-item" style="color:brown;" href="login.php">Kycu</a></li>
-                                <li><a class="dropdown-item" style="color:brown;" href="register.php">Regjistrohu</a></li>
+                                <li><a class="dropdown-item" style="color:red;" href="login.php">Kycu</a></li>
+                                <li><a class="dropdown-item" style="color:red;" href="register.php">Regjistrohu</a></li>
                             <?php endif; ?>
                         </ul>
                     </li>
                 </ul>
-                <input class="form-control w-25" name="search" type="search" placeholder="Kerkoni.." aria-label="Search" style="color:brown;"/>    
+                <input class="form-control w-25" name="search" type="search" placeholder="Kerkoni.." aria-label="Search" style="color:red;"/>    
                 </form>
             </div>
         </div>

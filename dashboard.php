@@ -29,7 +29,9 @@
     if(isset($_POST['newpost_btn'])) {
       $title = $_POST['title'];
       $content = $_POST['content'];
-      $post_categories = $_POST['category'];
+      //$post_categories = $_POST['category'];
+      $post_categories = isset($_POST['category']) ? $_POST['category'] : [];
+
       $media = $_FILES['media'];
 
       $sql = "INSERT INTO `posts` (`user_id`, `title`, `content`) VALUES (?, ?, ?)";
@@ -40,25 +42,45 @@
         $post_id = $pdo->lastInsertId();
 
         // upload + insert media
-        if(strlen($media['name'][0]) > 0) {
-          for($i = 0; $i < count($media['name']); $i++) {
-            $filename = time().'_'.$media['name'][$i];
-            $type = setEnumType($media['type'][$i]);
-            move_uploaded_file($media['tmp_name'][$i], 'post_images/'.$filename);
-            $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
-            $mstm = $pdo->prepare($msql);
-            $mstm->execute([$post_id, $type, $filename]);
-          }
-        }
+        // if(strlen($media['name'][0]) > 0) {
+        //   for($i = 0; $i < count($media['name']); $i++) {
+        //     $filename = time().'_'.$media['name'][$i];
+        //     $type = setEnumType($media['type'][$i]);
+        //     move_uploaded_file($media['tmp_name'][$i], 'post_images/'.$filename);
+        //     $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
+        //     $mstm = $pdo->prepare($msql);
+        //     $mstm->execute([$post_id, $type, $filename]);
+        //   }
+        // }
+        // upload + insert media
+        if(isset($media['name']) && strlen($media['name'][0]) > 0) {
+        for($i = 0; $i < count($media['name']); $i++) {
+        $filename = time().'_'.$media['name'][$i];
+        $type = setEnumType($media['type'][$i]);
 
+        move_uploaded_file($media['tmp_name'][$i], 'post_images/'.$filename);
+
+        $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
+        $mstm = $pdo->prepare($msql);
+        $mstm->execute([$post_id, $type, $filename]); // mos e fus id manualisht
+    }
+}
         // assign categories
+        // if(count($post_categories) > 0) {
+        //   foreach($post_categories as $category) {
+        //     $csql = "INSERT INTO `category_post` (`category_id`, `post_id`) VALUES (?, ?)";
+        //     $cstm = $pdo->prepare($csql);
+        //     $cstm->execute([$category, $post_id]);
+        //   }
+        // }
         if(count($post_categories) > 0) {
-          foreach($post_categories as $category) {
-            $csql = "INSERT INTO `category_post` (`category_id`, `post_id`) VALUES (?, ?)";
-            $cstm = $pdo->prepare($csql);
-            $cstm->execute([$category, $post_id]);
-          }
-        }
+        foreach($post_categories as $category) {
+        $csql = "INSERT IGNORE INTO `category_post` (`category_id`, `post_id`) VALUES (?, ?)";
+        $cstm = $pdo->prepare($csql);
+        $cstm->execute([$category, $post_id]);
+    }
+}
+
 
         header('Location: dashboard.php');
       }
