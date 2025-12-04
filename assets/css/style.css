@@ -1,10 +1,9 @@
-/* Body & General */
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: #fbfcfc;  /* sfond i hapur */
-    color: #242829;              /* ngjyra e përgjithshme e tekstit */
+    background-color: #fbfcfc;  
+    color: #242829;          
     font-family: Arial, sans-serif;
     line-height: 1.6;
 }
@@ -13,20 +12,41 @@ section {
     padding: 80px 0;
 }
 
-/* Header / Navbar */
-nav.navbar {
-    background-color: #595857 !important;
-}
-
 .navbar .nav-link,
 .navbar .navbar-brand {
-    color: #f7f7f7 !important;
+    color: #0b0b0b !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Footer */
+.navbar {
+    background-color: transparent !important;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+}
+/* Search bar transparent */
+nav input[type="search"] {
+    background-color: rgba(255, 255, 255, 0.5); 
+    color: red;
+    border: 2px solid rgb(5, 5, 5);
+    transition: all 0.3s ease;
+}
+
+nav input[type="search"]:hover,
+nav input[type="search"]:focus {
+    background-color: rgba(255, 255, 255, 0.9); 
+    outline: none;
+}
+/* Placeholder = ngjyrë e zbehtë kuqe */
+nav input[type="search"]::placeholder {
+    color: rgba(255, 0, 0, 0.6);
+}
+
 footer {
     background-color: #595857 !important;
-    color: #fff;
+    color: #000000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin-top: auto;
 }
 
@@ -39,12 +59,10 @@ footer a:hover {
     text-decoration: underline;
 }
 
-/* H2 tituj */
 h2 {
-    color: rgb(3, 0, 0);  /* uniformizuar me ngjyrën e butonave */
+    color: rgb(3, 0, 0); 
     text-align: center;
 }
-
 /* About & Profile */
 .about {
     background-color: #fff;
@@ -67,7 +85,6 @@ h2 {
     font-size: 1.05rem;
 }
 
-/* Cards (Posts & Popular Posts) */
 .posts .card,
 .popular-posts .card {
     display: flex;
@@ -108,7 +125,6 @@ h2 {
     text-decoration: underline;
 }
 
-/* Buttons */
 .btn-custom {
     color: rgb(234, 10, 10);
     border: 2px solid rgb(234, 10, 10);
@@ -139,7 +155,6 @@ h2 {
     object-fit: cover;
 }
 
-/* Login & Section Flex */
 section.login {
     flex: 1;
     padding: 60px 0;
@@ -177,11 +192,11 @@ section.login {
     color: red !important;
 }
 
-/* Për butonat në About */
+
 .cta-btn {
-    border: 2px solid red;   /* kornizë e kuqe */
-    color: red;               /* shkronja të kuqe */
-    background-color: transparent; /* sfondi transparent */
+    border: 2px solid red;   
+    color: red;              
+    background-color: transparent;
     padding: 10px 20px;
     border-radius: 5px;
     transition: all 0.3s ease;
@@ -189,7 +204,7 @@ section.login {
 }
 
 .cta-btn:hover {
-    background-color: red;    /* sfondi bëhet i kuq */
-    color: white;             /* shkronjat bëhen të bardha */
+    background-color: red;    
+    color: white;           
 }
 
