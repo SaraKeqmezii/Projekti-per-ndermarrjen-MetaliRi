@@ -1,14 +1,12 @@
 <?php 
     include('includes/header.php'); 
 
-
     $login_form_errors = [];
 
     if(isset($_POST['login_btn'])) {
         $email = $_POST['email'];
         $password = $_POST['password'];
 
-        // validation
         if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $login_form_errors[] = "Email is not valid!";
         }

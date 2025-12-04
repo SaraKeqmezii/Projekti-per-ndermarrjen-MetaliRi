@@ -8,23 +8,18 @@ if(isset($_POST['send_btn'])){
     $email = $_POST['email'];
     $subject = $_POST['subject'];
     $message = $_POST['message'];
-
-    // Validation    
+   
     if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
         $contact_form_errors[] = "Email nuk është valid";
     }  
 
     if(count($contact_form_errors) === 0) {
-        // Formatimi i mesazhit për WhatsApp
         $message_text = "Emri: $fullname%0AEmail: $email%0AKerkesa: $subject%0AMesazhi: $message";
 
-        // Numri juaj i WhatsApp (pa + ose me kod vendi)
         $whatsapp_number = "38344249198";
 
-        // Linku i WhatsApp
         $whatsapp_url = "https://wa.me/$whatsapp_number?text=$message_text";
 
-        // Redirect tek WhatsApp
         header("Location: $whatsapp_url");
         exit;
     }

@@ -1,5 +1,4 @@
 <?php 
-    
     include('includes/header.php'); 
     
     if(!isset($_GET['id']) && !isset($_SESSION['post_id'])) {
@@ -12,18 +11,14 @@
         $id = $_SESSION['post_id'];
     }
 
-        
-
     $stm = $pdo->prepare("SELECT * FROM `posts` WHERE `posts`.`id` = ?");
     $stm->execute([$id]);
     $post = $stm->fetch();
 
-    // author
     $author_stm = $pdo->prepare("SELECT * FROM `users` WHERE `users`.`id` = ?");
     $author_stm->execute([$post['user_id']]);
     $author = $author_stm->fetch();
 
-    // media
     $media = [];
     $media_stm = $pdo->prepare("SELECT * FROM `media` WHERE `media`.`post_id` = ?");
     $media_stm->execute([$post['id']]);
@@ -31,7 +26,6 @@
         $media[] = $mrow;
     }
 
-    // comments
     $comments = [];
     $comments_stm = $pdo->prepare("SELECT * FROM `comments` WHERE `comments`.`post_id` = ?");
     $comments_stm->execute([$post['id']]);
@@ -39,7 +33,6 @@
         $comments[] = $comment;
     }
    
-
     if(isset($_POST['comment_btn'])) {
         $content = $_POST['comment'];
         $user_id = $_POST['user_id'];
@@ -53,7 +46,6 @@
         }
     }
 
-    // related post
     $post_categories = [];
     $cat_stm = $pdo->prepare("SELECT * FROM `categories` INNER JOIN `category_post` ON `category_post`.`category_id` = `categories`.`id` WHERE `category_post`.`post_id` = ?");
     $cat_stm->execute([$post['id']]);
@@ -68,8 +60,6 @@
             $cat_names .= "'$pc',";
         }
     }
-
-    
 
     $related_posts = [];
     $rp_stm = $pdo->query("SELECT * FROM `posts` INNER JOIN `category_post` ON `category_post`.`post_id` = `posts`.`id` INNER JOIN `categories` ON `categories`.`id` = `category_post`.`category_id` WHERE `categories`.`name` IN ($cat_names) AND `posts`.`id` != ".$post['id']);
@@ -128,11 +118,9 @@
 
                 <div class="comments mt-5">
                     <h4 class="mb-4">Comments</h4>
-                    <!-- <p>0 comments</p> -->
                     <?php if(count($comments)): ?>
                         <?php foreach($comments as $c): ?>
                             <?php 
-                                // author
                                 $cauthor_stm = $pdo->prepare("SELECT * FROM `users` WHERE `users`.`id` = ?");
                                 $cauthor_stm->execute([$c['user_id']]);
                                 $cauthor = $cauthor_stm->fetch();
@@ -179,7 +167,7 @@
                                     <a href="post.php?id=<?= $rpost['id'] ?>">Lexo me shume</a>
                                 </div>
                             </div>
-                        </div> <!-- ./row -->
+                        </div>
                     <?php endforeach; ?>
                 </div>
                 <?php else: ?>

@@ -2,25 +2,21 @@
 <?php 
 include('includes/header.php'); 
 
-// total posts
 $tstm = $pdo->query("SELECT count(*) as 'total_posts' FROM `posts`");
 $tresult = $tstm->fetch();
 $total_posts = $tresult['total_posts'];
 
-// pagination
 $active_page = isset($_GET['page']) ? $_GET['page'] : 1;
 $per_page = 4;
 $total_pages = ceil($total_posts / $per_page);
 $offset = ($active_page - 1) * $per_page;
 
-// get posts
 $posts = [];
 $stm = $pdo->query("SELECT * FROM `posts` ORDER BY `id` DESC LIMIT $offset, $per_page");
 while($post = $stm->fetch(PDO::FETCH_ASSOC)) {
     $posts[] = $post;
 }
 
-// search
 if(isset($_GET['q'])) {
     $q = $_GET['q'];
     if(strlen($q) >= 3) {

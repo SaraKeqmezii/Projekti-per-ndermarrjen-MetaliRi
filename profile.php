@@ -5,12 +5,10 @@
       header('Location: login.php');
     }
 
-
     if($user['role'] !== 'admin') {
         header('Location: dashboard.php');
     }
     
-
     $profile_form_errors = [];
 
     if(isset($_POST['update_btn'])) {
@@ -19,7 +17,6 @@
         $allowed_filetypes = ['png', 'jpeg', 'jpg'];
         $filename = time().'_'.$photo['name'];
 
-        // validation
         $fp = explode(".", $photo['name']);
         $ext = end($fp);
         if(!in_array($ext, $allowed_filetypes)) {

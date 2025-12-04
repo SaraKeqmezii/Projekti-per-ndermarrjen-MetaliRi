@@ -7,7 +7,6 @@
   }
 
   if($user['role'] == 'admin') {
-    // select
     $posts = [];
     $sql = "SELECT * FROM `posts` WHERE `user_id` = ".$_SESSION['id'];
     $stm = $pdo->query($sql);
@@ -16,7 +15,6 @@
       $posts[] = $post;
     }
 
-    // get categories
     $categories = [];
     $categories_sql = "SELECT * FROM `categories`";
     $categories_stm = $pdo->query($categories_sql);
@@ -25,11 +23,9 @@
       $categories[] = $category;
     }
 
-    // create
     if(isset($_POST['newpost_btn'])) {
       $title = $_POST['title'];
       $content = $_POST['content'];
-      //$post_categories = $_POST['category'];
       $post_categories = isset($_POST['category']) ? $_POST['category'] : [];
 
       $media = $_FILES['media'];
@@ -41,18 +37,6 @@
       if($stm->execute([$_SESSION['id'], $title, $content])) {
         $post_id = $pdo->lastInsertId();
 
-        // upload + insert media
-        // if(strlen($media['name'][0]) > 0) {
-        //   for($i = 0; $i < count($media['name']); $i++) {
-        //     $filename = time().'_'.$media['name'][$i];
-        //     $type = setEnumType($media['type'][$i]);
-        //     move_uploaded_file($media['tmp_name'][$i], 'post_images/'.$filename);
-        //     $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
-        //     $mstm = $pdo->prepare($msql);
-        //     $mstm->execute([$post_id, $type, $filename]);
-        //   }
-        // }
-        // upload + insert media
         if(isset($media['name']) && strlen($media['name'][0]) > 0) {
         for($i = 0; $i < count($media['name']); $i++) {
         $filename = time().'_'.$media['name'][$i];
@@ -62,17 +46,9 @@
 
         $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
         $mstm = $pdo->prepare($msql);
-        $mstm->execute([$post_id, $type, $filename]); // mos e fus id manualisht
+        $mstm->execute([$post_id, $type, $filename]); 
     }
 }
-        // assign categories
-        // if(count($post_categories) > 0) {
-        //   foreach($post_categories as $category) {
-        //     $csql = "INSERT INTO `category_post` (`category_id`, `post_id`) VALUES (?, ?)";
-        //     $cstm = $pdo->prepare($csql);
-        //     $cstm->execute([$category, $post_id]);
-        //   }
-        // }
         if(count($post_categories) > 0) {
         foreach($post_categories as $category) {
         $csql = "INSERT IGNORE INTO `category_post` (`category_id`, `post_id`) VALUES (?, ?)";
@@ -80,16 +56,10 @@
         $cstm->execute([$category, $post_id]);
     }
 }
-
-
         header('Location: dashboard.php');
       }
     }
 
-    // update
-
-
-    // delete
     if(isset($_GET['action']) && ($_GET['action'] === 'delete')) {
       $id = $_GET['id'];
       $dsql = "DELETE FROM `posts` WHERE `id` = ?";
@@ -99,8 +69,6 @@
       }
     }
 
-
-    // update
     if(isset($_POST['update_btn'])) {
       $post_id = $_POST['post_id'];
       $title = $_POST['title'];
@@ -111,9 +79,7 @@
       $sql = "UPDATE `posts` SET `title` = ?, `content` = ? WHERE `id` = ?";
       $stm = $pdo->prepare($sql);
 
-
       if($stm->execute([$title, $content, $post_id])) {
-        // upload + insert media
         if(strlen($media['name'][0]) > 0) {
           for($i = 0; $i < count($media['name']); $i++) {
             $filename = time().'_'.$media['name'][$i];
@@ -125,7 +91,6 @@
           }
         }
 
-        // assign categories
         if(count($post_categories) > 0) {
           foreach($post_categories as $category) {
             $csql = "INSERT INTO `category_post` (`category_id`, `post_id`) VALUES (?, ?)";
@@ -140,25 +105,23 @@
   } else {
     $posts = [];
   }
-
-  
 ?>
 
 <section class="dashboard">
     <div class="container">
         <div class="d-flex justify-content-between align-items-center">
-            <h3 style="color: brown;">Postimet</h3>
+            <h3>Postimet</h3>
             <?php if($user['role'] == 'admin'): ?>
-            <button type="button"  style="color: brown;" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#newPostModal">
-                <i class="bi bi-plus-circle" style="color: brown"></i> Postim i ri
+            <button type="button"   class="btn btn-custom mt-auto" data-bs-toggle="modal" data-bs-target="#newPostModal">
+                <i class="bi bi-plus-circle"></i> Postim i ri
             </button>
             <?php endif; ?>
         </div>
         <div class="mt-4">
             <?php if(count($posts) > 0): ?>
-            <table class="table table-bordered">
+            <table class="table table-bordergb(255, 0, 0);">
                 <thead>
-                    <tr style="color: brown;">
+                    <tr style="color: rgb(255, 0, 0);">
                         <th>Numri</th>
                         <th>Titulli</th>
                         <th>Shikueshmeria</th>
@@ -177,7 +140,7 @@
                               <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#updatePostModal<?= $post['id'] ?>">
                                   <i class="bi bi-pencil-square"></i>
                               </button>
-                              <!-- Update Post Modal -->
+                             
                               <div class="modal fade" id="updatePostModal<?= $post['id'] ?>" tabindex="-1" aria-labelledby="updatePostModal<?= $post['id'] ?>Label" aria-hidden="true">
                                 <div class="modal-dialog">
                                   <div class="modal-content">
@@ -192,9 +155,9 @@
                                             <input type="text" name="title" id="title" value="<?= $post['title'] ?>" class="form-control" />
                                         </div>
                                         <div class="form-group mb-3">
-                                            <label for="category" style="color: brown;">Category</label>
+                                            <label for="category" style="color: rgb(255, 0, 0);">Category</label>
                                             <select name="category[]" multiple id="category" class="form-control">
-                                              <option value="" style="color: brown;">Selekto kategorine</option>
+                                              <option value="" style="color: rgb(255, 0, 0);">Selekto kategorine</option>
                                               <?php if(count($categories) > 0): ?>
                                                 <?php foreach($categories as $cat): ?>
                                                   <option value="<?= $cat['id'] ?>"><?= $cat['name'] ?></option>
@@ -204,7 +167,7 @@
                                         </div>
                                         <textarea name="content" class="editor"><?= $post['content'] ?></textarea>
                                         <div class="form-group my-3">
-                                            <label for="media" style="color: brown;">Burimi</label>
+                                            <label for="media" style="color: rgb(255, 0, 0);">Burimi</label>
                                             <input type="file" multiple name="media[]" id="media" class="form-control" />
                                         </div>
                                       </div>
@@ -246,7 +209,6 @@
 
 
 <?php if($user['role'] == 'admin'): ?>
-<!-- New Post Modal -->
 <div class="modal fade" id="newPostModal" tabindex="-1" aria-labelledby="newPostModalLabel" aria-hidden="true">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -255,31 +217,36 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form action="<?= $_SERVER['PHP_SELF'] ?>" method="post" enctype="multipart/form-data">
-      <div class="modal-body">
-        <div class="form-group mb-3">
-            <label for="title" style="color: brown;">Titulli</label>
-            <input type="text" name="title" id="title" class="form-control" />
+        <div class="modal-body">
+          <div class="form-group mb-3">
+              <label for="title" style="color: rgb(255, 0, 0);">Titulli</label>
+              <input type="text" name="title" id="title" class="form-control" maxlength="20" />
+              <small class="text-muted">Maksimum 20 karaktere</small>
+          </div>
+          <div class="form-group mb-3">
+              <label for="category" style="color: rgb(255, 0, 0);">Kategoria</label>
+              <select name="category[]" multiple id="category" class="form-control">
+                  <option value="" style="color: rgb(255, 0, 0);">Selekto kategorine:</option>
+                  <?php if(count($categories) > 0): ?>
+                      <?php foreach($categories as $cat): ?>
+                          <option value="<?= $cat['id'] ?>"><?= $cat['name'] ?></option>
+                      <?php endforeach; ?>
+                  <?php endif; ?>
+              </select>
+          </div>
+          <div class="form-group mb-3">
+              <label for="content" style="color: rgb(255, 0, 0);">Pershkrimi</label>
+              <textarea name="content" class="editor form-control" maxlength="70"></textarea>
+              <small class="text-muted">Maksimum 70 karaktere</small>
+          </div>
+          <div class="form-group my-3">
+              <label for="media" style="color: rgb(255, 0, 0);">Burimi</label>
+              <input type="file" multiple name="media[]" id="media" class="form-control" />
+          </div>
         </div>
-        <div class="form-group mb-3">
-            <label for="category" style="color: brown;">Kategoria</label>
-            <select name="category[]" multiple id="category" class="form-control">
-                <option value="" style="color: brown;">Selekto kategorine:</option>
-                <?php if(count($categories) > 0): ?>
-                  <?php foreach($categories as $cat): ?>
-                    <option value="<?= $cat['id'] ?>"><?= $cat['name'] ?></option>
-                  <?php endforeach; ?>
-                <?php endif; ?>
-            </select>
+        <div class="modal-footer">
+          <button name="newpost_btn" type="submit" class="btn btn-custom mt-auto">Perfundo</button>
         </div>
-        <textarea name="content" class="editor"></textarea>
-        <div class="form-group my-3">
-            <label for="media" style="color: brown;">Burimi</label>
-            <input type="file" multiple name="media[]" id="media" class="form-control" />
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button name="newpost_btn" type="submit" class="btn btn-sm btn-outline-primary" style="color: brown;">Perfundo</button>
-      </div>
       </form>
     </div>
   </div>

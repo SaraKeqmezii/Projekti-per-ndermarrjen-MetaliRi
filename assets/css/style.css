@@ -25,7 +25,7 @@ section {
     top: 0;
     z-index: 10;
 }
-/* Search bar transparent */
+
 nav input[type="search"] {
     background-color: rgba(255, 255, 255, 0.5); 
     color: red;
@@ -38,7 +38,7 @@ nav input[type="search"]:focus {
     background-color: rgba(255, 255, 255, 0.9); 
     outline: none;
 }
-/* Placeholder = ngjyrë e zbehtë kuqe */
+
 nav input[type="search"]::placeholder {
     color: rgba(255, 0, 0, 0.6);
 }
@@ -63,7 +63,7 @@ h2 {
     color: rgb(3, 0, 0); 
     text-align: center;
 }
-/* About & Profile */
+
 .about {
     background-color: #fff;
     color: rgb(36, 40, 41);
@@ -143,7 +143,6 @@ h2 {
     border-radius: 5px;
 }
 
-/* Carousel */
 #latestPostsSlider .carousel-item {
     height: 400px;
     overflow: hidden;
@@ -160,12 +159,10 @@ section.login {
     padding: 60px 0;
 }
 
-/* Editor */
 #editor {
     height: 300px;
 }
 
-/* Pagination */
 .pagination .page-link {
     color: red;
     border-color: red;
@@ -178,7 +175,6 @@ section.login {
     border-color: red;
 }
 
-/* Responsive Adjustments */
 @media (max-width: 768px) {
     .profile-img {
         width: 140px;
@@ -192,9 +188,8 @@ section.login {
     color: red !important;
 }
 
-
 .cta-btn {
-    border: 2px solid red;   
+    border: 2px solid rgb(194, 2, 2);   
     color: red;              
     background-color: transparent;
     padding: 10px 20px;
@@ -207,4 +202,43 @@ section.login {
     background-color: red;    
     color: white;           
 }
+/* Slider Caption - zhvendos poshte */
+/* #latestPostsSlider .carousel-caption h5 {
+/* Slider Caption - zhvendos gjithë caption poshtë */
+#latestPostsSlider .carousel-caption {
+    bottom: -10px;  /* sa më poshtë ta do */
+    top: auto;
+    padding: 0;
+    text-align: center;
+    background-color: transparent;
+}
+
+/* Titulli */
+#latestPostsSlider .carousel-caption h5 {
+    font-size: 3rem;   /* bëj titullin më të madh */
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 0.5rem; /* pak hapësirë nga description */
+}
+
+/* Përshkrimi */
+#latestPostsSlider .carousel-caption p {
+    font-size: 1rem;
+}
+
+
+
+
+/* Fsheh tri pikat (indicators) */
+#latestPostsSlider .carousel-indicators,
+#latestPostsSlider .carousel-indicators button {
+    display: none !important;
+}
+
+/* Fsheh vijat e navigimit (prev/next) */
+/* #latestPostsSlider .carousel-control-prev,
+#latestPostsSlider .carousel-control-next {
+    display: none;
+} */
+
 

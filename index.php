@@ -1,7 +1,6 @@
 <?php 
     include('includes/header.php'); 
 
-    // get latest (slider) posts
     $slider_posts = [];
     $slider_stm = $pdo->query("SELECT * FROM `posts` INNER JOIN `media` ON `posts`.`id` = `media`.`post_id` ORDER BY `posts`.`id` DESC LIMIT 4");
         
@@ -9,8 +8,6 @@
         $slider_posts[] = $slide_post;
     }
 
-    
-    // get popular posts
     $popular_posts = [];
     $popular_stm = $pdo->query("SELECT * FROM `posts` INNER JOIN `media` ON `posts`.`id` = `media`.`post_id` ORDER BY `posts`.`views` DESC LIMIT 3");
         

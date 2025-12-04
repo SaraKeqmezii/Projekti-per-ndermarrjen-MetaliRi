@@ -9,8 +9,7 @@ if(isset($_POST['register_btn'])){
     $email = $_POST['email'];
     $password = $_POST['password'];
     $repeat_password = $_POST['repeat_password'];
-
-    //validation    
+  
     if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
         $register_form_errors[] = "Email is not valid";
     }
