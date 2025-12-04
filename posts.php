@@ -31,10 +31,10 @@ if(isset($_GET['q'])) {
 
 <section class="posts py-5">
     <div class="container">
-        <h2 class="text-center mb-4">Postimet</h2>
+        <h2 class="text-center mb-4 mt-5">Postimet</h2>
         <div class="row">
             <?php foreach($posts as $post): ?>
-                <div class="col-3 mb-4">
+                <div class="col-3 mb-4 mt-5">
                     <div class="card h-100">
                         <div class="card-body d-flex flex-column">
                             <?php
@@ -55,7 +55,7 @@ if(isset($_GET['q'])) {
         <?php if(($total_pages > 0) && !isset($_GET['q'])): ?>
         <div class="mt-4 d-flex justify-content-center">
             <nav aria-label="Page navigation example">
-                <ul class="pagination">
+                <ul class="pagination mb-4">
                     <?php for($page = 1; $page <= $total_pages; $page++): ?>
                         <li class="page-item"><a class="page-link" href="?page=<?= $page ?>"><?= $page ?></a></li>
                     <?php endfor; ?>

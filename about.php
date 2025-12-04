@@ -18,7 +18,7 @@ if($stm->execute([$user_id])) {
 
 <section class="about">
     <div class="container">
-        <div class="text-center mb-4">
+        <div class="text-center mb-4 mt-5">
             <img src="post_images/1764159905_metalirislider.jpg"  class="profile-img mb-3"alt="Logo e Metali Ri" class="about-logo">
         </div>
         <div class="row">
@@ -30,26 +30,32 @@ if($stm->execute([$user_id])) {
                 </p>
             </div>
         </div>
-        <div class="row text-center mt-5">
+        <div class="row text-center mt-5 g-3"> 
             <div class="col-md-4 mb-4">
-                <i class="bi bi-stars value-icon"></i>
-                <h5 class="mt-2">Cilësi e Lartë</h5>
-                <p>Produkte të qëndrueshme dhe të dizajnuara me kujdes.</p>
+                <div class="border border-3 border-danger p-4 rounded"> 
+                    <i class="bi bi-stars value-icon"></i>
+                    <h5 class="mt-2">Cilësi e Lartë</h5>
+                    <p>Produkte  dhe të dizajnuara me kujdes.</p>
+                </div>
             </div>
             <div class="col-md-4 mb-4">
-                <i class="bi bi-people value-icon"></i>
-                <h5 class="mt-2">Shërbim Profesional</h5>
-                <p>Konsulencë dhe mbështetje për çdo klient.</p>
+                <div class="border border-3 border-danger p-4 rounded">
+                    <i class="bi bi-people value-icon"></i>
+                    <h5 class="mt-2">Shërbim Profesional</h5>
+                    <p>Konsulencë dhe mbështetje për çdo klient.</p>
+                </div>
             </div>
             <div class="col-md-4 mb-4">
-                <i class="bi bi-brush value-icon"></i>
-                <h5 class="mt-2">Dizajn Modern</h5>
-                <p>Mobilje estetike dhe funksionale për çdo ambient.</p>
+                <div class="border border-3 border-danger p-4 rounded">
+                    <i class="bi bi-brush value-icon"></i>
+                    <h5 class="mt-2">Dizajn Modern</h5>
+                    <p>Mobilje estetike për çdo ambient.</p>
+                </div>
             </div>
         </div>
         <div class="d-flex justify-content-center gap-3 mt-4">
-            <a href="posts.php" class="btn btn-outline-red btn-lg cta-btn">Shiko Produktet</a>
-            <a href="contact.php" class="btn btn-outline-red btn-lg cta-btn">Na Kontaktoni</a>
+            <a href="posts.php" class="btn btn-outline-danger btn-lg cta-btn">Shiko Produktet</a>
+            <a href="contact.php" class="btn btn-outline-danger btn-lg cta-btn">Na Kontaktoni</a>
         </div>
     </div>
 </section>

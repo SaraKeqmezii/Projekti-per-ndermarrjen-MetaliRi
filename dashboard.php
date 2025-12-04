@@ -226,7 +226,7 @@
           <div class="form-group mb-3">
               <label for="category" style="color: rgb(255, 0, 0);">Kategoria</label>
               <select name="category[]" multiple id="category" class="form-control">
-                  <option value="" style="color: rgb(255, 0, 0);">Selekto kategorine:</option>
+                  <option value="">Selekto kategorine:</option>
                   <?php if(count($categories) > 0): ?>
                       <?php foreach($categories as $cat): ?>
                           <option value="<?= $cat['id'] ?>"><?= $cat['name'] ?></option>

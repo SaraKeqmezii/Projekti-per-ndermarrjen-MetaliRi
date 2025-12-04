@@ -42,22 +42,22 @@ if(isset($_POST['send_btn'])){
 
             <form action="<?= $_SERVER['PHP_SELF'] ?>" method="POST">
                 <div class="form-group mb-3">
-                    <label for="fullname" style="color: brown;"> Emri dhe mbiemri </label>
+                    <label for="fullname" style="color: red;"> Emri dhe mbiemri </label>
                     <input type="text" name="fullname" id="fullname" class="form-control" required/>
                 </div>
                 <div class="form-group mb-3">
-                    <label for="email" style="color: brown;"> Emaili </label>
+                    <label for="email" style="color: red;"> Emaili </label>
                     <input type="email" name="email" id="email" class="form-control" required/>
                 </div>
                 <div class="form-group mb-3">
-                    <label for="subject" style="color: brown;"> Kerkesa </label>
+                    <label for="subject" style="color: red;"> Kerkesa </label>
                     <input type="text" name="subject" id="subject" class="form-control" required/>
                 </div>
                 <div class="form-group mb-3">
-                    <label for="message" style="color: brown;"> Mesazhi </label>
+                    <label for="message" style="color: red;"> Mesazhi </label>
                     <textarea name="message" id="message" class="form-control" required></textarea>
                 </div>
-                <button name="send_btn" type="submit" class="btn btn-custom btn-custom-lg" style="color: brown;"> Dergo </button>
+                <button name="send_btn" type="submit" class="btn btn-custom btn-custom-lg" style="color: red;"> Dergo </button>
             </form>
            </div> 
         </div>
