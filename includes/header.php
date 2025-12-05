@@ -61,7 +61,7 @@
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
-                                <li><a class="dropdown-item" href="dashboard.php">Paneli</a></li>
+                                <li><a class="dropdown-item" href="dashboard.php">Shto Postime</a></li>
                                 <li><a class="dropdown-item" href="profile.php">Perditeso profilin</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item" href="?action=logout">C'Kycuni</a></li>
