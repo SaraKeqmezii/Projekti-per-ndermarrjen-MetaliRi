@@ -1,72 +1,71 @@
 <?php 
-    include('includes/header.php'); 
-    
-    if(!isset($_GET['id']) && !isset($_SESSION['post_id'])) {
-        die('<h1 class="mt-4 text-center">Error 404</h1>');   
-    } else {
-        $_SESSION['post_id'] = $_GET['id'];
+include('includes/header.php'); 
+
+if(!isset($_GET['id'])) {
+    die('<h1 class="mt-4 text-center">Error 404 - Postimi nuk u gjet!</h1>');   
+}
+
+$id = intval($_GET['id']); 
+
+$stm = $pdo->prepare("SELECT * FROM `posts` WHERE `id` = ?");
+$stm->execute([$id]);
+$post = $stm->fetch(PDO::FETCH_ASSOC);
+
+if(!$post) {
+    die('<h1 class="mt-4 text-center">Postimi nuk u gjet!</h1>');
+}
+
+$author_stm = $pdo->prepare("SELECT * FROM `users` WHERE `id` = ?");
+$author_stm->execute([$post['user_id']]);
+$author = $author_stm->fetch(PDO::FETCH_ASSOC);
+
+$media_stm = $pdo->prepare("SELECT * FROM `media` WHERE `post_id` = ?");
+$media_stm->execute([$id]);
+$media = $media_stm->fetchAll(PDO::FETCH_ASSOC);
+
+if(count($media) == 0) {
+    $media[] = ['name' => 'noimage.jpg'];
+}
+
+$comments_stm = $pdo->prepare("SELECT * FROM `comments` WHERE `post_id` = ?");
+$comments_stm->execute([$id]);
+$comments = $comments_stm->fetchAll(PDO::FETCH_ASSOC);
+
+if(isset($_POST['comment_btn'])) {
+    $content = $_POST['comment'];
+    $user_id = $_POST['user_id'];
+    $post_id = $_POST['post_id'];
+
+    $sql = "INSERT INTO `comments` (`user_id`, `post_id`, `content`) VALUES (?, ?, ?)";
+    $stm = $pdo->prepare($sql);
+
+    if($stm->execute([$user_id, $post_id, $content])) {
+        header('Location: post.php?id='.$post_id);
+        exit;
     }
+}
 
-    if(isset($_SESSION['post_id'])) {
-        $id = $_SESSION['post_id'];
-    }
+$post_categories = [];
+$cat_stm = $pdo->prepare("SELECT categories.name FROM categories INNER JOIN category_post ON category_post.category_id = categories.id WHERE category_post.post_id = ?");
+$cat_stm->execute([$id]);
+while($cat = $cat_stm->fetch(PDO::FETCH_ASSOC)) {
+    $post_categories[] = $cat['name'];
+}
 
-    $stm = $pdo->prepare("SELECT * FROM `posts` WHERE `posts`.`id` = ?");
-    $stm->execute([$id]);
-    $post = $stm->fetch();
+$cat_names = '';
+foreach($post_categories as $ipc => $pc) {
+    $cat_names .= "'" . $pc . "'";
+    if($ipc !== count($post_categories) - 1) $cat_names .= ",";
+}
 
-    $author_stm = $pdo->prepare("SELECT * FROM `users` WHERE `users`.`id` = ?");
-    $author_stm->execute([$post['user_id']]);
-    $author = $author_stm->fetch();
-
-    $media = [];
-    $media_stm = $pdo->prepare("SELECT * FROM `media` WHERE `media`.`post_id` = ?");
-    $media_stm->execute([$post['id']]);
-    while($mrow = $media_stm->fetch()) {
-        $media[] = $mrow;
-    }
-
-    $comments = [];
-    $comments_stm = $pdo->prepare("SELECT * FROM `comments` WHERE `comments`.`post_id` = ?");
-    $comments_stm->execute([$post['id']]);
-    while($comment = $comments_stm->fetch()) {
-        $comments[] = $comment;
-    }
-   
-    if(isset($_POST['comment_btn'])) {
-        $content = $_POST['comment'];
-        $user_id = $_POST['user_id'];
-        $post_id = $_POST['post_id'];
-
-        $sql = "INSERT INTO `comments` (`user_id`, `post_id`, `content`) VALUES (?, ?, ?)";
-        $stm = $pdo->prepare($sql);
-
-        if($stm->execute([$user_id, $post_id, $content])) {
-            header('Location: post.php?id='.$post_id);
-        }
-    }
-
-    $post_categories = [];
-    $cat_stm = $pdo->prepare("SELECT * FROM `categories` INNER JOIN `category_post` ON `category_post`.`category_id` = `categories`.`id` WHERE `category_post`.`post_id` = ?");
-    $cat_stm->execute([$post['id']]);
-    while($cat = $cat_stm->fetch()) {
-        $post_categories[] = $cat['name'];
-    }
-    $cat_names = '';
-    foreach($post_categories as $ipc => $pc) {
-        if($ipc === count($post_categories) - 1) {
-            $cat_names .= "'$pc'";
-        } else {
-            $cat_names .= "'$pc',";
-        }
-    }
-
-    $related_posts = [];
-    $rp_stm = $pdo->query("SELECT * FROM `posts` INNER JOIN `category_post` ON `category_post`.`post_id` = `posts`.`id` INNER JOIN `categories` ON `categories`.`id` = `category_post`.`category_id` WHERE `categories`.`name` IN ($cat_names) AND `posts`.`id` != ".$post['id']);
-    while($rp = $rp_stm->fetch()) {
+$related_posts = [];
+if(!empty($cat_names)) {
+    $rp_stm = $pdo->query("SELECT posts.* FROM posts INNER JOIN category_post ON category_post.post_id = posts.id INNER JOIN categories ON categories.id = category_post.category_id WHERE categories.name IN ($cat_names) AND posts.id != $id");
+    while($rp = $rp_stm->fetch(PDO::FETCH_ASSOC)) {
         $related_posts[] = $rp;
     }
     $related_posts = array_unique($related_posts, SORT_REGULAR);
+}
 ?>
 
 <section class="post">
@@ -114,35 +113,6 @@
 
                 <div class="mt-4">
                     <?= $post['content'] ?>
-                </div>
-
-                <div class="comments mt-5">
-                    <h4 class="mb-4">Comments</h4>
-                    <?php if(count($comments)): ?>
-                        <?php foreach($comments as $c): ?>
-                            <?php 
-                                $cauthor_stm = $pdo->prepare("SELECT * FROM `users` WHERE `users`.`id` = ?");
-                                $cauthor_stm->execute([$c['user_id']]);
-                                $cauthor = $cauthor_stm->fetch();
-                            ?>
-                            <div class="card mb-2">
-                                <div class="card-body">
-                                    <p><?= $c['content'] ?></p>
-                                    <p>from <i><?= $cauthor['fullname'] ?>  </i> @ <?= $c['created_at'] ?></p>
-                                </div>
-                            </div>
-                        <?php endforeach; ?>
-                    <?php endif; ?>
-                    <?php if(isset($_SESSION['id'])): ?>
-                    <form action="<?= $_SERVER['PHP_SELF'] ?>" class="mt-4" method="post">
-                        <textarea name="comment" id="comment" class="form-control mb-2" placeholder="Comment..."></textarea>
-                        <input type="hidden" name="user_id" value="<?= $_SESSION['id'] ?>" />
-                        <input type="hidden" name="post_id" value="<?= $post['id'] ?>" />
-                        <button name="comment_btn" type="submit" class="btn btn-sm btn-outline-primary">Dergo</button>
-                    </form>
-                    <?php else: ?>
-                        <p>Please <a href="login.php">login</a> first!</p>
-                    <?php endif; ?>
                 </div>
                 <div class="mt-4">
                     <a href="posts.php" class="btn btn-custom btn-sm mb-4"> Ktheu tek Postimet</a>

@@ -64,7 +64,7 @@
                     <div class="card-body">
                         <img src="post_images/<?= $post['name'] ?>" alt="<?= $post['title'] ?>" class="img-fluid mb-4">
                         <h3><?= $post['title'] ?></h3>
-                        <a href="post.php?id=<?= $post['id'] ?>" style="color: rgb(234, 10, 10);">Lexo me shume</a>
+                        <a href="post.php?id=<?= $post['id'] ?>" class="btn btn-custom mt-auto">Lexo me shume</a>
                     </div>
                 </div>
             </div> 

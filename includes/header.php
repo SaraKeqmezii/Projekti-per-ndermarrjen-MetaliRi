@@ -39,16 +39,16 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav ms-auto me-4 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link" style="color:red;" href="index.php">Ballina</a>
+                        <a class="nav-link nav-hover" href="index.php">Ballina</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" style="color:red;" href="posts.php">Produktet</a>
+                        <a class="nav-link nav-hover" href="posts.php">Produktet</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" style="color:red;" href="about.php">Rreth Nesh</a>
+                        <a class="nav-link nav-hover" href="about.php">Rreth Nesh</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" style="color:red;" href="contact.php">Kontakti</a>
+                    <li class="nav-item nav-hover">
+                        <a class="nav-link nav-hover" href="contact.php">Kontakti</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:red;">
@@ -56,13 +56,13 @@
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
-                                <li><a class="dropdown-item"  style="color:red;" href="dashboard.php">Paneli</a></li>
-                                <li><a class="dropdown-item" style="color:red;" href="profile.php">Perditeso profilin</a></li>
+                                <li><a class="dropdown-item" href="dashboard.php">Paneli</a></li>
+                                <li><a class="dropdown-item" href="profile.php">Perditeso profilin</a></li>
                                 <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item" style="color:red;" href="?action=logout">C'Kycuni</a></li>
+                                <li><a class="dropdown-item" href="?action=logout">C'Kycuni</a></li>
                             <?php else: ?>
-                                <li><a class="dropdown-item" style="color:red;" href="login.php">Kycu</a></li>
-                                <li><a class="dropdown-item" style="color:red;" href="register.php">Regjistrohu</a></li>
+                                <li><a class="dropdown-item" href="login.php">Kycu</a></li>
+                                <li><a class="dropdown-item" href="register.php">Regjistrohu</a></li>
                             <?php endif; ?>
                         </ul>
                     </li>
