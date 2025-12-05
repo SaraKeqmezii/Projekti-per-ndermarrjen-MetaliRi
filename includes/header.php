@@ -47,12 +47,17 @@
                     <li class="nav-item">
                         <a class="nav-link nav-hover" href="about.php">Rreth Nesh</a>
                     </li>
-                    <li class="nav-item nav-hover">
+                    <li class="nav-item">
                         <a class="nav-link nav-hover" href="contact.php">Kontakti</a>
                     </li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:red;">
+                    <li class="nav-item">
+                        <a class="nav-link nav-hover" href="#" role="button"  aria-expanded="false" style="color:red;">
                             <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Guest' ?>
+                        </a>    
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link  nav-hover dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:red;">
+                            <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Admin' ?>
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
