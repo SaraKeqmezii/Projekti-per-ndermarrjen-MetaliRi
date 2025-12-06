@@ -57,12 +57,12 @@
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link  nav-hover dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:red;">
-                            <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Admin' ?>
+                            <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Admininistratori' ?>
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
                                 <li><a class="dropdown-item" href="dashboard.php">Shto Postime</a></li>
-                                <li><a class="dropdown-item" href="profile.php">Perditeso profilin</a></li>
+                                <li><a class="dropdown-item" href="profile.php">Edito profilin</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item" href="?action=logout">C'Kycuni</a></li>
                             <?php else: ?>
