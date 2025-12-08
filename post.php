@@ -52,19 +52,19 @@ while($cat = $cat_stm->fetch(PDO::FETCH_ASSOC)) {
     $post_categories[] = $cat['name'];
 }
 
-$cat_names = '';
-foreach($post_categories as $ipc => $pc) {
-    $cat_names .= "'" . $pc . "'";
-    if($ipc !== count($post_categories) - 1) $cat_names .= ",";
-}
-
 $related_posts = [];
-if(!empty($cat_names)) {
-    $rp_stm = $pdo->query("SELECT posts.* FROM posts INNER JOIN category_post ON category_post.post_id = posts.id INNER JOIN categories ON categories.id = category_post.category_id WHERE categories.name IN ($cat_names) AND posts.id != $id");
+if(!empty($post_categories)) {
+    $placeholders = implode(',', array_fill(0, count($post_categories), '?'));
+    $rp_sql = "SELECT DISTINCT posts.* FROM posts 
+               INNER JOIN category_post ON category_post.post_id = posts.id 
+               INNER JOIN categories ON categories.id = category_post.category_id 
+               WHERE categories.name IN ($placeholders) AND posts.id != ?";
+    $rp_stm = $pdo->prepare($rp_sql);
+    $params = array_merge($post_categories, [$id]);
+    $rp_stm->execute($params);
     while($rp = $rp_stm->fetch(PDO::FETCH_ASSOC)) {
         $related_posts[] = $rp;
     }
-    $related_posts = array_unique($related_posts, SORT_REGULAR);
 }
 ?>
 

@@ -2,11 +2,13 @@
     include('includes/header.php'); 
 
     if(!isset($_SESSION['is_loggedin'])) {
-      header('Location: login.php');
+        header('Location: login.php');
+        exit;
     }
 
-    if($user['role'] !== 'admin') {
-        header('Location: dashboard.php');
+    if(!isset($user) || $user['role'] !== 'admin') {
+        header('Location: index.php');
+        exit;
     }
     
     $profile_form_errors = [];

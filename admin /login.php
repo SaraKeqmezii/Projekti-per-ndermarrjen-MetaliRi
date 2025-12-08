@@ -1,7 +1,16 @@
 <?php 
-    include('includes/header.php'); 
 
-    $login_form_errors = [];
+session_start();
+
+// If already logged in as admin, redirect to dashboard
+if(isset($_SESSION['is_loggedin']) && $_SESSION['role'] === 'admin') {
+    header("Location: dashboard.php");
+    exit;
+}
+
+include('../includes/header.php'); 
+
+$login_form_errors = [];
 
     if(isset($_POST['login_btn'])) {
         $email = $_POST['email'];
@@ -18,15 +27,32 @@
             if($stm->execute([$email])) {
                 $user = $stm->fetch();
 
+                // if(password_verify($password, $user['password'])) {
+                //     $_SESSION['id'] = $user['id'];
+                //     $_SESSION['is_loggedin'] = true;
+                //     $_SESSION['fullname'] = $user['fullname'];
+                //     $_SESSION['email'] = $user['email'];
+                //     header('Location: dashboard.php');
+                // } else {
+                //     $login_form_errors[] = 'Password is incorrect!';
+                // }
                 if(password_verify($password, $user['password'])) {
-                    $_SESSION['id'] = $user['id'];
-                    $_SESSION['is_loggedin'] = true;
-                    $_SESSION['fullname'] = $user['fullname'];
-                    $_SESSION['email'] = $user['email'];
-                    header('Location: dashboard.php');
+
+                $_SESSION['id'] = $user['id'];
+                $_SESSION['is_loggedin'] = true;
+                $_SESSION['fullname'] = $user['fullname'];
+                $_SESSION['email'] = $user['email'];
+                $_SESSION['role'] = $user['role'];
+
+                if($user['role'] === 'admin') {
+                    header('Location: admin/dashboard.php');
+                    exit();
                 } else {
-                    $login_form_errors[] = 'Password is incorrect!';
+                    header('Location: index.php');
+                    exit();
                 }
+            }
+
             }
         }
     }
@@ -71,4 +97,4 @@
     </div>
 </section>
 
-<?php include('includes/footer.php'); ?>
+<?php include('../includes/footer.php'); ?>

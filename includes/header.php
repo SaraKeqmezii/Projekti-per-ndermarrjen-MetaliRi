@@ -28,7 +28,7 @@
     <link href="assets/css/style.css" type="text/css" rel="stylesheet"/> 
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg bg-transparent">
+    <!-- <nav class="navbar navbar-expand-lg bg-transparent">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="index.php">
                 <img src="post_images/llogoja.png" alt="Logo" style="height:45px; width:auto; margin-right:8px;">
@@ -52,12 +52,12 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link nav-hover" href="#" role="button"  aria-expanded="false" style="color:red;">
-                            <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Guest' ?>
+                            /* <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Guest' ?> */
                         </a>    
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link  nav-hover dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="color:red;">
-                            <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Admininistratori' ?>
+                            /* <?= isset($_SESSION['is_loggedin']) ? $_SESSION['fullname'] : 'Admininistratori' ?> */
                         </a>
                         <ul class="dropdown-menu">
                             <?php if(isset($_SESSION['is_loggedin'])): ?>
@@ -76,4 +76,58 @@
                 </form>
             </div>
         </div>
-    </nav>  
+    </nav>   -->
+
+    <nav class="navbar navbar-expand-lg bg-transparent">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="index.php">
+            <img src="post_images/llogoja.png" alt="Logo" style="height:45px; width:auto; margin-right:8px;">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto me-4 mb-lg-0">
+                
+                <!-- Always Visible -->
+                <li class="nav-item">
+                    <a class="nav-link nav-hover" href="index.php">Ballina</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-hover" href="posts.php">Produktet</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-hover" href="about.php">Rreth Nesh</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link nav-hover" href="contact.php">Kontakti</a>
+                </li>
+
+                <!-- Admin Panel Appears ONLY for Admin -->
+                <?php if(isset($_SESSION['is_loggedin']) && $_SESSION['role'] === 'admin'): ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link nav-hover dropdown-toggle" href="#" role="button"
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <?= $_SESSION['fullname'] ?>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="dashboard.php">Shto Postime</a></li>
+                        <li><a class="dropdown-item" href="profile.php">Edito profilin</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="admin/logout.php">C'kycu</a></li>
+                    </ul>
+                </li>
+                <?php endif; ?>
+
+            </ul>
+
+            <!-- Search box -->
+            <input class="form-control w-25" name="search" type="search"
+                placeholder="Kerkoni.." aria-label="Search" style="color:red;" />
+        </div>
+    </div>
+</nav>
+

@@ -21,7 +21,8 @@ if(isset($_GET['q'])) {
     $q = $_GET['q'];
     if(strlen($q) >= 3) {
         $posts = [];
-        $stm = $pdo->query("SELECT * FROM `posts` WHERE `posts`.`title` LIKE '%$q%' ORDER BY `posts`.`id` DESC");
+        $stm = $pdo->prepare("SELECT * FROM `posts` WHERE `posts`.`title` LIKE ? ORDER BY `posts`.`id` DESC");
+        $stm->execute(['%' . $q . '%']);
         while($post = $stm->fetch()) {
             $posts[] = $post;
         }

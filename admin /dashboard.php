@@ -1,23 +1,29 @@
 <?php 
-  include('includes/header.php'); 
-  include('helpers.php'); 
+  include('../includes/header.php'); 
+  include('../helpers.php'); 
 
   if(!isset($_SESSION['is_loggedin'])) {
     header('Location: login.php');
+    exit;
   }
 
-  if($user['role'] == 'admin') {
-    $posts = [];
-    $sql = "SELECT * FROM `posts` WHERE `user_id` = ".$_SESSION['id'];
-    $stm = $pdo->query($sql);
+  if(!isset($user) || $user['role'] !== 'admin') {
+    header('Location: ../index.php');
+    exit;
+  }
 
-    while($post = $stm->fetch()) {
-      $posts[] = $post;
-    }
+  $posts = [];
+  $sql = "SELECT * FROM `posts` WHERE `user_id` = ?";
+  $stm = $pdo->prepare($sql);
+  $stm->execute([$_SESSION['id']]);
 
-    $categories = [];
-    $categories_sql = "SELECT * FROM `categories`";
-    $categories_stm = $pdo->query($categories_sql);
+  while($post = $stm->fetch()) {
+    $posts[] = $post;
+  }
+
+  $categories = [];
+  $categories_sql = "SELECT * FROM `categories`";
+  $categories_stm = $pdo->query($categories_sql);
       
     while($category = $categories_stm->fetch()) {
       $categories[] = $category;
@@ -42,7 +48,7 @@
         $filename = time().'_'.$media['name'][$i];
         $type = setEnumType($media['type'][$i]);
 
-        move_uploaded_file($media['tmp_name'][$i], 'post_images/'.$filename);
+        move_uploaded_file($media['tmp_name'][$i], '../post_images/'.$filename);
 
         $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
         $mstm = $pdo->prepare($msql);
@@ -57,6 +63,7 @@
     }
 }
         header('Location: dashboard.php');
+        exit;
       }
     }
 
@@ -66,6 +73,7 @@
       $dstm = $pdo->prepare($dsql);
       if($dstm->execute([$id])) {
         header('Location: dashboard.php');
+        exit;
       }
     }
 
@@ -84,7 +92,7 @@
           for($i = 0; $i < count($media['name']); $i++) {
             $filename = time().'_'.$media['name'][$i];
             $type = setEnumType($media['type'][$i]);
-            move_uploaded_file($media['tmp_name'][$i], 'post_images/'.$filename);
+            move_uploaded_file($media['tmp_name'][$i], '../post_images/'.$filename);
             $msql = "INSERT INTO `media` (`post_id`, `type`, `name`) VALUES (?, ?, ?)";
             $mstm = $pdo->prepare($msql);
             $mstm->execute([$post_id, $type, $filename]);
@@ -100,11 +108,9 @@
         }
 
         header('Location: dashboard.php');
+        exit;
       }
     }
-  } else {
-    $posts = [];
-  }
 ?>
 
 <section class="dashboard">
@@ -257,4 +263,4 @@
 <script>
     document.querySelectorAll('.editor').forEach(textarea => ClassicEditor.create(textarea))
 </script>
-<?php include('includes/footer.php'); ?>
+<?php include('../includes/footer.php'); ?>
