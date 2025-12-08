@@ -53,7 +53,127 @@ nav input[type="search"]::placeholder {
     text-shadow: 1px 1px 2px #000; /* hije */
 }
 
+/* Modern Footer Styles */
+.footer-modern {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-top: auto;
+    position: relative;
+}
 
+.footer-modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ea0a0a, #ff4444, #ea0a0a);
+}
+
+.footer-brand img {
+    filter: brightness(1.1);
+}
+
+.footer-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-heading {
+    position: relative;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #ea0a0a;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: #ea0a0a !important;
+    padding-left: 5px;
+    text-decoration: none;
+}
+
+.footer-contact li {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+.footer-contact a {
+    color: rgba(255, 255, 255, 0.7) !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+    color: #ea0a0a !important;
+    text-decoration: none;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: #fff !important;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    background: #ea0a0a;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(234, 10, 10, 0.4);
+    text-decoration: none;
+}
+
+.footer-divider {
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.footer-credit {
+    color: #ea0a0a !important;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-credit:hover {
+    color: #ff4444 !important;
+    text-decoration: none;
+}
+
+/* Legacy footer support */
 footer {
     background-color: #595857 !important;
     color: #000000;
