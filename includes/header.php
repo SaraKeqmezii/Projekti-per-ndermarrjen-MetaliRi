@@ -1,5 +1,8 @@
 <?php
-    session_start();
+    // Only start session if not already started
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
     
     // Detect base path for includes and links
     $scriptPath = dirname($_SERVER['SCRIPT_NAME']);
@@ -7,8 +10,13 @@
     $basePath = $isAdminPage ? '../' : '';
     $baseUrl = $isAdminPage ? '../' : '';
     
-    include($basePath . 'includes/settings.php');
-    include($basePath . 'includes/database.php');
+    // Only include if not already included
+    if (!isset($settings)) {
+        include($basePath . 'settings.php');
+    }
+    if (!isset($pdo)) {
+        include($basePath . 'includes/database.php');
+    }
 
     if(isset($_GET['action']) && ($_GET['action'] === 'logout')) {
         unset($_SESSION['id']);
@@ -18,7 +26,7 @@
         header('Location: ' . $baseUrl . 'index.php');
         exit;
     }
-    if(isset($_SESSION['is_loggedin']) && isset($_SESSION['id'])) {
+    if(isset($_SESSION['is_loggedin']) && isset($_SESSION['id']) && !isset($user)) {
         $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
         $stmt->execute([$_SESSION['id']]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);

@@ -1,15 +1,29 @@
 <?php 
     include('includes/header.php'); 
 
+    // Get latest posts with only their FIRST image for the slider
     $slider_posts = [];
-    $slider_stm = $pdo->query("SELECT * FROM `posts` INNER JOIN `media` ON `posts`.`id` = `media`.`post_id` ORDER BY `posts`.`id` DESC LIMIT 4");
+    $slider_sql = "SELECT p.*, m.name as image_name, m.type as media_type 
+                   FROM `posts` p 
+                   INNER JOIN `media` m ON p.id = m.post_id 
+                   WHERE m.id = (SELECT MIN(m2.id) FROM `media` m2 WHERE m2.post_id = p.id)
+                   ORDER BY p.id DESC 
+                   LIMIT 4";
+    $slider_stm = $pdo->query($slider_sql);
         
     while($slide_post = $slider_stm->fetch()) {
         $slider_posts[] = $slide_post;
     }
 
+    // Get popular posts with only their FIRST image
     $popular_posts = [];
-    $popular_stm = $pdo->query("SELECT * FROM `posts` INNER JOIN `media` ON `posts`.`id` = `media`.`post_id` ORDER BY `posts`.`views` DESC LIMIT 3");
+    $popular_sql = "SELECT p.*, m.name as image_name, m.type as media_type 
+                    FROM `posts` p 
+                    INNER JOIN `media` m ON p.id = m.post_id 
+                    WHERE m.id = (SELECT MIN(m2.id) FROM `media` m2 WHERE m2.post_id = p.id)
+                    ORDER BY p.views DESC 
+                    LIMIT 3";
+    $popular_stm = $pdo->query($popular_sql);
         
     while($popular_post = $popular_stm->fetch()) {
         $popular_posts[] = $popular_post;
@@ -38,7 +52,7 @@
             <?php foreach($slider_posts as $isp => $sp): ?>
                 <div class="carousel-item <?= ($isp === 0) ? 'active' : '' ?>">
                     <div class="hero-slide">
-                        <img src="post_images/<?= $sp['name'] ?>" class="hero-image" alt="<?= $sp['title'] ?>" />
+                        <img src="post_images/<?= $sp['image_name'] ?>" class="hero-image" alt="<?= $sp['title'] ?>" />
                         <div class="hero-overlay"></div>
                         <div class="hero-content">
                             <div class="container">
@@ -114,7 +128,7 @@
             <div class="col-lg-4 col-md-6">
                 <div class="product-card">
                     <div class="product-image-wrapper">
-                        <img src="post_images/<?= $post['name'] ?>" alt="<?= $post['title'] ?>" class="product-image">
+                        <img src="post_images/<?= $post['image_name'] ?>" alt="<?= $post['title'] ?>" class="product-image">
                         <div class="product-overlay">
                             <a href="post.php?id=<?= $post['id'] ?>" class="btn btn-overlay">
                                 <i class="bi bi-eye me-1"></i> Shiko

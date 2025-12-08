@@ -1,19 +1,20 @@
 <?php 
-include('includes/header.php'); 
-
+// Process form BEFORE any HTML output
 $contact_form_errors = [];
 
 if(isset($_POST['send_btn'])){
     $fullname = $_POST['fullname'];
-    $email = $_POST['email'];
+    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
     $subject = $_POST['subject'];
     $message = $_POST['message'];
    
-    if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+    // Only validate email if one is provided
+    if(!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)){
         $contact_form_errors[] = "Email nuk është valid";
     }  
 
     if(count($contact_form_errors) === 0) {
+        // Original message format - email shown even if empty
         $message_text = "Emri: $fullname%0AEmail: $email%0AKerkesa: $subject%0AMesazhi: $message";
 
         $whatsapp_number = "38344249198";
@@ -24,6 +25,9 @@ if(isset($_POST['send_btn'])){
         exit;
     }
 }
+
+// NOW include header (which outputs HTML)
+include('includes/header.php'); 
 ?>
 
 <!-- Contact Hero -->
@@ -128,8 +132,8 @@ if(isset($_POST['send_btn'])){
                             </div>
                             <div class="col-md-6">
                                 <div class="form-floating-modern">
-                                    <input type="email" name="email" id="email" class="form-input" placeholder=" " required>
-                                    <label for="email"><i class="bi bi-envelope me-2"></i>Email</label>
+                                    <input type="email" name="email" id="email" class="form-input" placeholder=" ">
+                                    <label for="email"><i class="bi bi-envelope me-2"></i>Email <small class="text-muted">(Opsionale)</small></label>
                                 </div>
                             </div>
                             <div class="col-12">
