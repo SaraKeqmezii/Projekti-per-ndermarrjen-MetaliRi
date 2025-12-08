@@ -7,7 +7,8 @@
     exit;
   }
 
-  if(!isset($user) || $user['role'] !== 'admin') {
+  // Check if user exists and is admin (after header.php where $user is defined)
+  if(!isset($user) || !$user || $user['role'] !== 'admin') {
     header('Location: ../index.php');
     exit;
   }

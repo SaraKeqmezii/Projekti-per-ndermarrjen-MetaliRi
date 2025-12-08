@@ -4,7 +4,7 @@
            
             <div class="col-lg-4 col-md-6">
                 <div class="footer-brand mb-3">
-                    <img src="post_images/llogoja.png" alt="Metali Ri Logo" style="height: 50px; width: auto;" class="mb-2">
+                    <img src="<?= $baseUrl ?>post_images/llogoja.png" alt="Metali Ri Logo" style="height: 50px; width: auto;" class="mb-2">
                     <h5 class="text-white fw-bold mb-2"><?= $settings['title'] ?></h5>
                 </div>
                 <p class="footer-description text-white-50">
@@ -16,10 +16,10 @@
             <div class="col-lg-2 col-md-6">
                 <h6 class="footer-heading text-white fw-bold mb-3">Navigimi</h6>
                 <ul class="footer-links list-unstyled">
-                    <li><a href="index.php"><i class="bi bi-chevron-right me-1"></i> Ballina</a></li>
-                    <li><a href="posts.php"><i class="bi bi-chevron-right me-1"></i> Produktet</a></li>
-                    <li><a href="about.php"><i class="bi bi-chevron-right me-1"></i> Rreth Nesh</a></li>
-                    <li><a href="contact.php"><i class="bi bi-chevron-right me-1"></i> Kontakti</a></li>
+                    <li><a href="<?= $baseUrl ?>index.php"><i class="bi bi-chevron-right me-1"></i> Ballina</a></li>
+                    <li><a href="<?= $baseUrl ?>posts.php"><i class="bi bi-chevron-right me-1"></i> Produktet</a></li>
+                    <li><a href="<?= $baseUrl ?>about.php"><i class="bi bi-chevron-right me-1"></i> Rreth Nesh</a></li>
+                    <li><a href="<?= $baseUrl ?>contact.php"><i class="bi bi-chevron-right me-1"></i> Kontakti</a></li>
                 </ul>
             </div>
 
