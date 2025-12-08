@@ -19,7 +19,7 @@ if($stm->execute([$user_id])) {
 <section class="about">
     <div class="container">
         <div class="text-center mb-4 mt-5">
-            <img src="post_images/1764159905_metalirislider.jpg"  class="profile-img mb-3"alt="Logo e Metali Ri" class="about-logo">
+            <img src="post_images/metalirislider.jpg"  class="profile-img mb-3"alt="Logo e Metali Ri" class="about-logo">
         </div>
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
