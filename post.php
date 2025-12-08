@@ -68,81 +68,156 @@ if(!empty($post_categories)) {
 }
 ?>
 
-<section class="post">
+<!-- Product Detail Section -->
+<section class="product-detail py-5">
     <div class="container">
-        <div class="row">
-            <div class="col-8">
-                <h2><?= $post['title'] ?></h2>
-                <p>Author: <?= $author['fullname'] ?> | Published at: <?= $post['created_at'] ?></p>
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb-modern">
+                <li><a href="index.php"><i class="bi bi-house me-1"></i> Ballina</a></li>
+                <li><a href="posts.php">Produktet</a></li>
+                <li class="active"><?= $post['title'] ?></li>
+            </ol>
+        </nav>
 
-                <?php if(count($media) > 1): ?>
-                <div id="postSlider" class="carousel slide">
-                    <div class="carousel-indicators">
-                        <?php foreach($media as $isp => $sp): ?>
-                            <button 
-                            type="button" 
-                            data-bs-target="#postSlider" 
-                            data-bs-slide-to="<?= $isp ?>" 
-                            <?php if($isp === 0): ?>
-                            class="active" 
-                            aria-current="true"
-                            <?php endif; ?>  
-                            aria-label="Slide 1">
-                            </button>
-                        <?php endforeach; ?>
-                    </div>
-                    <div class="carousel-inner">
-                        <?php foreach($media as $isp => $sp): ?>
-                            <div class="carousel-item <?= ($isp === 0) ? 'active' : '' ?>">
-                                <img src="post_images/<?= $sp['name'] ?>" class="d-block w-100" alt="" />
+        <div class="row g-5">
+            <!-- Main Content -->
+            <div class="col-lg-8">
+                <div class="product-detail-card">
+                    <!-- Product Gallery -->
+                    <div class="product-gallery mb-4">
+                        <?php if(count($media) > 1): ?>
+                        <div id="postSlider" class="carousel slide product-slider" data-bs-ride="carousel">
+                            <div class="carousel-indicators">
+                                <?php foreach($media as $isp => $sp): ?>
+                                    <button 
+                                    type="button" 
+                                    data-bs-target="#postSlider" 
+                                    data-bs-slide-to="<?= $isp ?>" 
+                                    <?php if($isp === 0): ?>
+                                    class="active" 
+                                    aria-current="true"
+                                    <?php endif; ?>  
+                                    aria-label="Slide <?= $isp + 1 ?>">
+                                    </button>
+                                <?php endforeach; ?>
                             </div>
-                        <?php endforeach; ?>
+                            <div class="carousel-inner rounded-3">
+                                <?php foreach($media as $isp => $sp): ?>
+                                    <div class="carousel-item <?= ($isp === 0) ? 'active' : '' ?>">
+                                        <img src="post_images/<?= $sp['name'] ?>" class="d-block w-100 product-main-image" alt="<?= $post['title'] ?>" />
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#postSlider" data-bs-slide="prev">
+                                <span class="carousel-nav-btn"><i class="bi bi-chevron-left"></i></span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#postSlider" data-bs-slide="next">
+                                <span class="carousel-nav-btn"><i class="bi bi-chevron-right"></i></span>
+                            </button>
+                        </div>
+                        
+                        <!-- Thumbnails -->
+                        <div class="product-thumbnails mt-3">
+                            <?php foreach($media as $isp => $sp): ?>
+                                <img src="post_images/<?= $sp['name'] ?>" 
+                                     class="thumbnail <?= ($isp === 0) ? 'active' : '' ?>" 
+                                     alt="Thumbnail <?= $isp + 1 ?>"
+                                     data-bs-target="#postSlider" 
+                                     data-bs-slide-to="<?= $isp ?>">
+                            <?php endforeach; ?>
+                        </div>
+                        <?php else: ?>
+                            <img src="post_images/<?= $media[0]['name'] ?>" class="product-main-image rounded-3 w-100" alt="<?= $post['title'] ?>" />
+                        <?php endif; ?>
                     </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#postSlider" data-bs-slide="prev">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Previous</span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#postSlider" data-bs-slide="next">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        <span class="visually-hidden">Next</span>
-                    </button>
-                </div>
-                <?php else: ?>
-                    <img src="post_images/<?= $media[0]['name'] ?>" class="d-block w-100" alt="" />
-                <?php endif; ?>
 
-                <div class="mt-4">
-                    <?= $post['content'] ?>
-                </div>
-                <div class="mt-4">
-                    <a href="posts.php" class="btn btn-custom btn-sm mb-4"> Ktheu tek Postimet</a>
+                    <!-- Product Info -->
+                    <div class="product-info">
+                        <h1 class="product-detail-title"><?= $post['title'] ?></h1>
+                        
+                        <div class="product-meta-info mb-4">
+                            <div class="meta-item">
+                                <i class="bi bi-person-circle"></i>
+                                <span><?= $author['fullname'] ?></span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="bi bi-calendar3"></i>
+                                <span><?= date('d M Y', strtotime($post['created_at'])) ?></span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="bi bi-eye"></i>
+                                <span><?= $post['views'] ?> shikime</span>
+                            </div>
+                        </div>
+
+                        <?php if(count($post_categories) > 0): ?>
+                        <div class="product-categories mb-4">
+                            <?php foreach($post_categories as $cat): ?>
+                                <span class="category-tag"><i class="bi bi-tag me-1"></i><?= $cat ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                        <?php endif; ?>
+
+                        <div class="product-description">
+                            <?= $post['content'] ?>
+                        </div>
+
+                        <div class="product-actions mt-4">
+                            <a href="contact.php" class="btn btn-primary-custom btn-lg">
+                                <i class="bi bi-chat-dots me-2"></i> Na Kontaktoni për Porosi
+                            </a>
+                            <a href="posts.php" class="btn btn-outline-custom btn-lg">
+                                <i class="bi bi-arrow-left me-2"></i> Kthehu tek Produktet
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
             
-            <div class="col-lg-3 offset-lg-1 offset-sm-0 col-sm-12">
-                <h4>Related posts</h4>
-                <?php if(count($related_posts) > 0): ?>
-                <div class="row mt-4">
-                    <?php foreach($related_posts as $rpost): ?>
-                        <div class="col-12">
-                            <div class="card mb-3">
-                                <div class="card-body">
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <div class="sidebar-modern">
+                    <h4 class="sidebar-title">
+                        <i class="bi bi-grid me-2"></i> Produkte të Ngjashme
+                    </h4>
+                    
+                    <?php if(count($related_posts) > 0): ?>
+                        <div class="related-products">
+                            <?php foreach($related_posts as $rpost): ?>
+                                <div class="related-product-card">
                                     <?php
                                         $irpstm = $pdo->prepare("SELECT * FROM `media` WHERE `post_id` = ? LIMIT 1");
                                         $irpstm->execute([$rpost['id']]);
                                         $rpimage = $irpstm->fetch();
+                                        $rp_image_name = ($rpimage) ? $rpimage['name'] : 'noimage.jpg';
                                     ?>
-                                    <img src="post_images/<?= $rpimage['name'] ?>" alt="<?= $rpost['title'] ?>" class="img-fluid mb-4">
-                                    <h3><?= $rpost['title'] ?></h3>
-                                    <a href="post.php?id=<?= $rpost['id'] ?>">Lexo me shume</a>
+                                    <img src="post_images/<?= $rp_image_name ?>" alt="<?= $rpost['title'] ?>" class="related-image">
+                                    <div class="related-content">
+                                        <h5><?= $rpost['title'] ?></h5>
+                                        <a href="post.php?id=<?= $rpost['id'] ?>" class="btn btn-sm btn-outline-custom">
+                                            Shiko <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
                                 </div>
-                            </div>
+                            <?php endforeach; ?>
                         </div>
-                    <?php endforeach; ?>
+                    <?php else: ?>
+                        <div class="no-related text-center py-4">
+                            <i class="bi bi-inbox display-4 text-muted"></i>
+                            <p class="text-muted mt-2">Nuk ka produkte të ngjashme</p>
+                        </div>
+                    <?php endif; ?>
+
+                    <!-- Contact CTA -->
+                    <div class="sidebar-cta mt-4">
+                        <h5><i class="bi bi-telephone me-2"></i> Keni Pyetje?</h5>
+                        <p>Na kontaktoni për më shumë informata rreth këtij produkti.</p>
+                        <a href="contact.php" class="btn btn-cta-sidebar w-100">
+                            <i class="bi bi-whatsapp me-2"></i> Shkruani në WhatsApp
+                        </a>
+                    </div>
                 </div>
-                <?php else: ?>
-                    Nuk ka produkte te ngjashme!
-                <?php endif; ?>
             </div>
         </div>
     </div>
