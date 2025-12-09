@@ -68,10 +68,9 @@ if(!empty($post_categories)) {
 }
 ?>
 
-<!-- Product Detail Section -->
+
 <section class="product-detail py-5">
     <div class="container">
-        <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb-modern">
                 <li><a href="index.php"><i class="bi bi-house me-1"></i> Ballina</a></li>
@@ -81,10 +80,8 @@ if(!empty($post_categories)) {
         </nav>
 
         <div class="row g-5">
-            <!-- Main Content -->
             <div class="col-lg-8">
                 <div class="product-detail-card">
-                    <!-- Product Gallery -->
                     <div class="product-gallery mb-4">
                         <?php if(count($media) > 1): ?>
                         <div id="postSlider" class="carousel slide product-slider" data-bs-ride="carousel">
@@ -117,7 +114,6 @@ if(!empty($post_categories)) {
                             </button>
                         </div>
                         
-                        <!-- Thumbnails -->
                         <div class="product-thumbnails mt-3">
                             <?php foreach($media as $isp => $sp): ?>
                                 <img src="post_images/<?= $sp['name'] ?>" 
@@ -132,7 +128,6 @@ if(!empty($post_categories)) {
                         <?php endif; ?>
                     </div>
 
-                    <!-- Product Info -->
                     <div class="product-info">
                         <h1 class="product-detail-title"><?= $post['title'] ?></h1>
                         
@@ -175,7 +170,6 @@ if(!empty($post_categories)) {
                 </div>
             </div>
             
-            <!-- Sidebar -->
             <div class="col-lg-4">
                 <div class="sidebar-modern">
                     <h4 class="sidebar-title">
@@ -209,7 +203,6 @@ if(!empty($post_categories)) {
                         </div>
                     <?php endif; ?>
 
-                    <!-- Contact CTA -->
                     <div class="sidebar-cta mt-4">
                         <h5><i class="bi bi-telephone me-2"></i> Keni Pyetje?</h5>
                         <p>Na kontaktoni për më shumë informata rreth këtij produkti.</p>

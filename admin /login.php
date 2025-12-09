@@ -1,10 +1,8 @@
 <?php 
 session_start();
 
-// Database connection
 include('../includes/database.php');
 
-// If already logged in as admin, redirect to dashboard
 if(isset($_SESSION['is_loggedin']) && isset($_SESSION['role']) && $_SESSION['role'] === 'admin') {
     header("Location: dashboard.php");
     exit;
@@ -224,7 +222,6 @@ if(isset($_POST['login_btn'])) {
             margin-right: 5px;
         }
         
-        /* Floating shapes */
         .shape {
             position: absolute;
             border-radius: 50%;

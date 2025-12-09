@@ -1,7 +1,6 @@
 <?php 
     include('includes/header.php'); 
 
-    // Get latest posts with only their FIRST image for the slider
     $slider_posts = [];
     $slider_sql = "SELECT p.*, m.name as image_name, m.type as media_type 
                    FROM `posts` p 
@@ -15,7 +14,6 @@
         $slider_posts[] = $slide_post;
     }
 
-    // Get popular posts with only their FIRST image
     $popular_posts = [];
     $popular_sql = "SELECT p.*, m.name as image_name, m.type as media_type 
                     FROM `posts` p 
@@ -31,7 +29,6 @@
 ?>
 
 <?php if(count($slider_posts) > 0): ?>
-<!-- Modern Hero Slider -->
 <section class="hero-slider">
     <div id="latestPostsSlider" class="carousel slide" data-bs-ride="carousel">
         <div class="carousel-indicators">
@@ -60,7 +57,7 @@
                                 <h1 class="hero-title"><?= $sp['title'] ?></h1>
                                 <p class="hero-description"><?= substr(strip_tags($sp['content']), 0, 150) ?>...</p>
                                 <a href="post.php?id=<?= $sp['id'] ?>" class="btn btn-hero">
-                                    <i class="bi bi-arrow-right-circle me-2"></i> Shiko Detajet
+                                    <i class="bi bi-arrow-right-circle me-1"></i> Shiko Detajet
                                 </a>
                             </div>
                         </div>
@@ -80,7 +77,6 @@
 </section>
 <?php endif; ?>
 
-<!-- Features Section -->
 <section class="features-section py-5">
     <div class="container">
         <div class="row g-4">
@@ -115,7 +111,6 @@
     </div>
 </section>
 
-<!-- Popular Products Section -->
 <section class="popular-posts-modern py-5">
     <div class="container">
         <div class="section-header text-center mb-5">
@@ -159,7 +154,6 @@
     </div>
 </section>
 
-<!-- CTA Section -->
 <section class="cta-section">
     <div class="container">
         <div class="cta-content text-center">

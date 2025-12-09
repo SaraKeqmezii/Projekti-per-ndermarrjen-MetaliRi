@@ -1,5 +1,4 @@
 <?php 
-  // Start session and include database FIRST (before any HTML output)
   session_start();
   include('../settings.php');
   include('../includes/database.php');
@@ -10,18 +9,15 @@
     exit;
   }
 
-  // Get user data for admin check
   $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
   $stmt->execute([$_SESSION['id']]);
   $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-  // Check if user exists and is admin
   if(!$user || $user['role'] !== 'admin') {
     header('Location: ../index.php');
     exit;
   }
 
-  // Handle DELETE action BEFORE any HTML output
   if(isset($_GET['action']) && ($_GET['action'] === 'delete')) {
     $id = $_GET['id'];
     $dsql = "DELETE FROM `posts` WHERE `id` = ?";
@@ -32,7 +28,6 @@
     }
   }
 
-  // Handle NEW POST BEFORE any HTML output
   if(isset($_POST['newpost_btn'])) {
     $title = $_POST['title'];
     $content = $_POST['content'];
@@ -69,7 +64,6 @@
     }
   }
 
-  // Handle UPDATE POST BEFORE any HTML output
   if(isset($_POST['update_btn'])) {
     $post_id = $_POST['post_id'];
     $title = $_POST['title'];
@@ -105,10 +99,8 @@
     }
   }
 
-  // NOW include header (which outputs HTML)
   include('../includes/header.php');
 
-  // Fetch posts for display
   $posts = [];
   $sql = "SELECT * FROM `posts` WHERE `user_id` = ?";
   $stm = $pdo->prepare($sql);
@@ -118,7 +110,6 @@
     $posts[] = $post;
   }
 
-  // Fetch categories
   $categories = [];
   $categories_sql = "SELECT * FROM `categories`";
   $categories_stm = $pdo->query($categories_sql);
@@ -300,7 +291,6 @@
 </div>
 
 <script>
-// Image preview functionality
 document.getElementById('media').addEventListener('change', function(e) {
     const preview = document.getElementById('imagePreview');
     preview.innerHTML = '';

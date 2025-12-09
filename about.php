@@ -16,7 +16,6 @@ if($stm->execute([$user_id])) {
 }
 ?>
 
-<!-- About Hero Section -->
 <section class="about-hero">
     <div class="about-hero-overlay"></div>
     <div class="container">
@@ -28,7 +27,6 @@ if($stm->execute([$user_id])) {
     </div>
 </section>
 
-<!-- About Story Section -->
 <section class="about-story py-5">
     <div class="container">
         <div class="row align-items-center g-5">
@@ -73,7 +71,6 @@ if($stm->execute([$user_id])) {
     </div>
 </section>
 
-<!-- Values Section -->
 <section class="about-values py-5">
     <div class="container">
         <div class="section-header text-center mb-5">
@@ -139,7 +136,6 @@ if($stm->execute([$user_id])) {
     </div>
 </section>
 
-<!-- CTA Section -->
 <section class="about-cta">
     <div class="container">
         <div class="cta-box">

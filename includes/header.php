@@ -1,16 +1,13 @@
 <?php
-    // Only start session if not already started
     if (session_status() === PHP_SESSION_NONE) {
         session_start();
     }
     
-    // Detect base path for includes and links
     $scriptPath = dirname($_SERVER['SCRIPT_NAME']);
     $isAdminPage = strpos($scriptPath, 'admin') !== false;
     $basePath = $isAdminPage ? '../' : '';
     $baseUrl = $isAdminPage ? '../' : '';
     
-    // Only include if not already included
     if (!isset($settings)) {
         include($basePath . 'settings.php');
     }
@@ -46,7 +43,6 @@
     <link href="<?= $baseUrl ?>assets/css/style.css" type="text/css" rel="stylesheet"/> 
 </head>
 <body>
-    <!-- Modern Navbar -->
     <nav class="navbar navbar-expand-lg navbar-modern fixed-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="index.php">
@@ -83,7 +79,6 @@
                         </a>
                     </li>
 
-                    <!-- Search -->
                     <li class="nav-item ms-lg-3">
                         <div class="search-box">
                             <input type="search" name="search" class="search-input" placeholder="Kërko...">
@@ -91,7 +86,6 @@
                         </div>
                     </li>
 
-                    <!-- Admin Panel -->
                     <?php if(isset($_SESSION['is_loggedin']) && isset($user) && $user['role'] === 'admin'): ?>
                     <li class="nav-item dropdown ms-lg-2">
                         <a class="nav-link dropdown-toggle admin-dropdown" href="#" role="button"
@@ -111,5 +105,4 @@
         </div>
     </nav>
 
-    <!-- Spacer for fixed navbar -->
     <div class="navbar-spacer"></div>

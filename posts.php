@@ -32,14 +32,12 @@ if(isset($_GET['q'])) {
 
 <section class="products-page py-5">
     <div class="container">
-        <!-- Page Header -->
         <div class="page-header text-center mb-5">
             <span class="page-badge">Koleksioni Ynë</span>
             <h1 class="page-title">Produktet Tona</h1>
             <p class="page-subtitle">Zbuloni gamën tonë të gjerë të mobiljeve cilësore</p>
         </div>
 
-        <!-- Search Results Info -->
         <?php if(isset($_GET['q']) && strlen($_GET['q']) >= 3): ?>
         <div class="search-results-info mb-4">
             <div class="alert alert-info-custom">
@@ -53,7 +51,6 @@ if(isset($_GET['q'])) {
         </div>
         <?php endif; ?>
 
-        <!-- Products Grid -->
         <div class="row g-4">
             <?php if(count($posts) > 0): ?>
                 <?php foreach($posts as $post): ?>
@@ -100,12 +97,10 @@ if(isset($_GET['q'])) {
             <?php endif; ?>
         </div>
 
-        <!-- Pagination -->
         <?php if(($total_pages > 1) && !isset($_GET['q'])): ?>
         <div class="pagination-wrapper mt-5">
             <nav aria-label="Page navigation">
                 <ul class="pagination-modern justify-content-center">
-                    <!-- Previous -->
                     <li class="page-item-modern <?= ($active_page <= 1) ? 'disabled' : '' ?>">
                         <a class="page-link-modern" href="?page=<?= $active_page - 1 ?>">
                             <i class="bi bi-chevron-left"></i>
@@ -118,7 +113,6 @@ if(isset($_GET['q'])) {
                         </li>
                     <?php endfor; ?>
                     
-                    <!-- Next -->
                     <li class="page-item-modern <?= ($active_page >= $total_pages) ? 'disabled' : '' ?>">
                         <a class="page-link-modern" href="?page=<?= $active_page + 1 ?>">
                             <i class="bi bi-chevron-right"></i>

@@ -1,5 +1,5 @@
 <?php 
-// Process form BEFORE any HTML output
+
 $contact_form_errors = [];
 
 if(isset($_POST['send_btn'])){
@@ -7,14 +7,13 @@ if(isset($_POST['send_btn'])){
     $email = isset($_POST['email']) ? trim($_POST['email']) : '';
     $subject = $_POST['subject'];
     $message = $_POST['message'];
-   
-    // Only validate email if one is provided
+
     if(!empty($email) && !filter_var($email, FILTER_VALIDATE_EMAIL)){
         $contact_form_errors[] = "Email nuk është valid";
     }  
 
     if(count($contact_form_errors) === 0) {
-        // Original message format - email shown even if empty
+    
         $message_text = "Emri: $fullname%0AEmail: $email%0AKerkesa: $subject%0AMesazhi: $message";
 
         $whatsapp_number = "38344249198";
@@ -26,11 +25,10 @@ if(isset($_POST['send_btn'])){
     }
 }
 
-// NOW include header (which outputs HTML)
+
 include('includes/header.php'); 
 ?>
 
-<!-- Contact Hero -->
 <section class="contact-hero">
     <div class="container">
         <div class="contact-hero-content text-center">
@@ -41,11 +39,9 @@ include('includes/header.php');
     </div>
 </section>
 
-<!-- Contact Section -->
 <section class="contact-section py-5">
     <div class="container">
         <div class="row g-5">
-            <!-- Contact Info -->
             <div class="col-lg-5">
                 <div class="contact-info-card">
                     <h3 class="contact-info-title">Informata Kontakti</h3>
@@ -107,7 +103,6 @@ include('includes/header.php');
                 </div>
             </div>
 
-            <!-- Contact Form -->
             <div class="col-lg-7">
                 <div class="contact-form-card">
                     <h3 class="form-title">Dërgoni Mesazh</h3>

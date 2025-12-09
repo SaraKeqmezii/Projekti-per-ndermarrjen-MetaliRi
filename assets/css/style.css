@@ -93,7 +93,6 @@ a {
     height: 70px;
 }
 
-/* Search Box */
 .search-box {
     position: relative;
 }
@@ -124,7 +123,6 @@ a {
     font-size: 0.85rem;
 }
 
-/* Admin Dropdown */
 .admin-dropdown {
     font-size: 0.9rem !important;
 }
@@ -235,7 +233,6 @@ a {
     box-shadow: 0 10px 30px rgba(234, 10, 10, 0.4);
 }
 
-/* Carousel Controls */
 #latestPostsSlider .carousel-control-prev,
 #latestPostsSlider .carousel-control-next {
     width: 60px;
@@ -1346,7 +1343,6 @@ section.login {
     height: 300px;
 }
 
-/* Large screens - compact navbar when logged in */
 @media (min-width: 992px) and (max-width: 1400px) {
     .navbar-modern .nav-link {
         padding: 8px 10px !important;
