@@ -1546,6 +1546,16 @@ section.login {
         bottom: 40px;
     }
     
+    .btn-hero {
+        padding: 7px 13px;
+        font-size: 0.70rem;
+        border-radius: 18px;
+    }
+    
+    .btn-hero i {
+        display: none;
+    }
+    
     .feature-card {
         padding: 30px 20px;
     }
