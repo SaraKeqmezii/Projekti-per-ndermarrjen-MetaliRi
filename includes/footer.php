@@ -73,7 +73,7 @@
             </div>
             <div class="col-md-6 text-center text-md-end">
                 <p class="mb-0 text-white-50 small">
-                    Dizajnuar me <i class="bi bi-heart-fill text-danger"></i> nga <a href="#" class="footer-credit">S.K</a>
+                    Designed by <a href="#" class="footer-credit">DashDot System</a>
                 </p>
             </div>
         </div>
